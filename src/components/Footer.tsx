@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-[#0b0018] pt-16 sm:pt-24 lg:pt-[108px]"
+      className="relative overflow-hidden bg-[#0b0018] pt-12 sm:pt-20 lg:pt-[108px]"
     >
       {/* Seamless top feather dissolving directly from Blog section */}
       <div
@@ -56,17 +56,17 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1320px]">
         {/* Headline Row matching Figma 6286:10284 + inline badge 6286:10276 */}
         <div className="flex flex-col items-start">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-12 lg:gap-x-[76px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-12 lg:gap-x-[76px]">
             <h2
-              className="text-[44px] font-normal leading-[1.06] tracking-[-0.04em] text-white sm:text-[68px] lg:text-[90px] lg:leading-[100px]"
+              className="text-[32px] font-normal leading-[1.06] tracking-[-0.04em] text-white sm:text-[68px] lg:text-[90px] lg:leading-[100px]"
               style={{ fontFamily: "var(--font-manrope)" }}
             >
               Lets Build
             </h2>
 
             {/* Inline Abdul Hakim Brand Badge */}
-            <div className="flex items-center gap-3.5">
-              <div className="h-[46px] w-[46px] overflow-hidden rounded-[12px] border border-white/20 shadow-[0_6px_24px_rgba(124,34,240,0.35)] sm:h-[54px] sm:w-[54px] lg:h-[58px] lg:w-[58px]">
+            <div className="flex items-center gap-2.5 sm:gap-3.5">
+              <div className="h-[36px] w-[36px] overflow-hidden rounded-[10px] border border-white/20 shadow-[0_6px_24px_rgba(124,34,240,0.35)] sm:h-[54px] sm:w-[54px] sm:rounded-[12px] lg:h-[58px] lg:w-[58px]">
                 <img
                   src="/images/avatar-4x.png"
                   alt="Abdul Hakim"
@@ -74,10 +74,10 @@ export function Footer() {
                 />
               </div>
               <div className="leading-tight">
-                <div className="text-[14px] font-bold tracking-[0.04em] text-white sm:text-[15.5px]">
+                <div className="text-[12px] font-bold tracking-[0.04em] text-white sm:text-[15.5px]">
                   ABDUL HAKIM
                 </div>
-                <div className="text-[10.5px] font-medium tracking-[0.08em] text-white/70 sm:text-[11.5px]">
+                <div className="text-[9px] font-medium tracking-[0.08em] text-white/70 sm:text-[11.5px]">
                   PRODUCT DESIGNER
                 </div>
               </div>
@@ -85,7 +85,7 @@ export function Footer() {
           </div>
 
           <h2
-            className="mt-1 text-[42px] font-normal leading-[1.08] tracking-[-0.03em] text-white sm:text-[66px] lg:text-[90px] lg:leading-[100px]"
+            className="mt-1.5 text-[30px] font-normal leading-[1.1] tracking-[-0.03em] text-white sm:mt-1 sm:text-[66px] lg:text-[90px] lg:leading-[100px]"
             style={{ fontFamily: "var(--font-serif-display)" }}
           >
             Incredible Work Together
@@ -93,33 +93,33 @@ export function Footer() {
         </div>
 
         {/* 3-Column Contact & Social Row (6286:10285–10309) */}
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-[64px] lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-10">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:mt-[64px] lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-10">
           <div>
-            <p className="text-[16px] font-medium text-white/90 sm:text-[18px]">
+            <p className="text-[14px] font-medium text-white/90 sm:text-[18px]">
               Email
             </p>
             <a
               href="mailto:hakim@creatibuzstudio.com"
-              className="mt-2 inline-block text-[17px] font-normal text-white/85 transition-colors hover:text-white sm:text-[19px]"
+              className="mt-1 inline-block text-[15px] font-normal text-white/85 transition-colors hover:text-white sm:mt-2 sm:text-[19px]"
             >
               Hakim@Creatibuzstudio.Com
             </a>
           </div>
 
           <div>
-            <p className="text-[16px] font-medium text-white/90 sm:text-[18px]">
+            <p className="text-[14px] font-medium text-white/90 sm:text-[18px]">
               Call Me
             </p>
             <Link
               href="#contact"
-              className="mt-2 inline-block text-[17px] font-normal text-white/85 transition-colors hover:text-white sm:text-[19px]"
+              className="mt-1 inline-block text-[15px] font-normal text-white/85 transition-colors hover:text-white sm:mt-2 sm:text-[19px]"
             >
               Book Free Consultation
             </Link>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-1">
-            <p className="text-[16px] font-medium text-white/90 sm:text-[18px]">
+            <p className="text-[14px] font-medium text-white/90 sm:text-[18px]">
               Social Media
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-[10px]">
@@ -204,14 +204,14 @@ export function Footer() {
       </div>
 
       {/* Giant Wordmark (6273:6999 — Ubuntu Bold 236px) + exact hard-cut Glass Wave (6273:7171) */}
-      <div className="relative z-10 mt-10 w-full select-none overflow-hidden pb-[74px] sm:mt-14 sm:pb-[98px] lg:mt-[56px] lg:pb-[106px]">
+      <div className="relative z-10 mt-9 w-full select-none overflow-hidden pb-[42px] sm:mt-14 sm:pb-[88px] lg:mt-[56px] lg:pb-[106px]">
         <div className="relative flex w-full justify-center px-3 sm:px-6">
           {/* Single crisp wordmark box using Figma exact line-height (1.15 ≈ 271px at 236px) with atmospheric lavender-to-white gradient */}
           <p
             className="bg-clip-text whitespace-nowrap text-center font-bold leading-[1.15] tracking-[-0.055em] text-transparent"
             style={{
               fontFamily: "var(--font-ubuntu)",
-              fontSize: "clamp(40px, 14.5vw, 236px)",
+              fontSize: "clamp(42px, 14.5vw, 236px)",
               backgroundImage:
                 "linear-gradient(96deg, #e7d4ff 0%, #c89bff 22%, #e6d2ff 38%, #c596ff 54%, #ecdeff 72%, #ffffff 90%, #f5ecff 100%)",
             }}
@@ -229,10 +229,10 @@ export function Footer() {
             }}
           />
 
-          {/* Razor-sharp edge-to-edge glass cut starting strictly at Figma y=678 (56.5% down wordmark: middle of A & a) */}
+          {/* Razor-sharp edge-to-edge glass cut starting strictly at Figma y=678 (56.5% desktop / 58% mobile) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -bottom-[74px] top-[56.5%] overflow-hidden backdrop-blur-[10px] sm:-bottom-[98px] lg:-bottom-[106px]"
+            className="pointer-events-none absolute inset-x-0 -bottom-[42px] top-[58%] overflow-hidden backdrop-blur-[10px] sm:-bottom-[88px] sm:top-[56.5%] lg:-bottom-[106px]"
           >
             <div className="flex h-full w-full flex-col">
               {RIB_STRIPS.map((idx) => (
@@ -240,7 +240,7 @@ export function Footer() {
                   key={idx}
                   src="/images/footer/glass-strip.png"
                   alt=""
-                  className="h-[18px] w-full shrink-0 object-fill sm:h-[22px] lg:h-[28px]"
+                  className="h-[10px] w-full shrink-0 object-fill sm:h-[20px] lg:h-[28px]"
                 />
               ))}
             </div>

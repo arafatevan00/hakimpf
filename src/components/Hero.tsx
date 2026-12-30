@@ -11,7 +11,7 @@ export function Hero() {
       {/* Single continuous smooth vertical left-side purple glow (zero dark gap at UI UX Designer) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 max-md:opacity-55"
         style={{
           background:
             "radial-gradient(ellipse 46% 90% at 3% 62%, rgba(156, 94, 239, 0.78) 0%, rgba(116, 32, 242, 0.44) 38%, rgba(64, 12, 148, 0.2) 64%, transparent 86%)",
@@ -21,7 +21,7 @@ export function Hero() {
       {/* Top-right rich pure electric purple glow (toned down pinkish tint) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 max-md:opacity-65"
         style={{
           background:
             "radial-gradient(ellipse 52% 82% at 88% 20%, rgba(116, 25, 245, 0.94) 0%, rgba(92, 14, 224, 0.68) 30%, rgba(46, 6, 128, 0.34) 52%, transparent 80%)",

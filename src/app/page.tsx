@@ -1,4 +1,5 @@
 import React from "react";
+import { PageLoader } from "@/components/PageLoader";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { AboutStats } from "@/components/AboutStats";
@@ -18,6 +19,7 @@ import { Footer } from "@/components/Footer";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#090014] text-white">
+      <PageLoader />
       <Navbar />
       <Hero />
       <AboutStats />

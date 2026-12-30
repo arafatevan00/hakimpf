@@ -145,7 +145,7 @@ export function FeaturedWork() {
             return (
               <article
                 key={project.id}
-                className="overflow-hidden rounded-[20px] border-[4px] border-white/10 bg-[#240551] shadow-[0_-10px_40px_rgba(0,0,0,0.45)] sm:border-[5px] md:sticky"
+                className="relative overflow-hidden rounded-[20px] border-[4px] border-white/10 bg-[#240551] shadow-[0_-10px_40px_rgba(0,0,0,0.45)] sm:border-[5px] md:sticky"
                 style={{
                   top: `${stickyTop}px`,
                   zIndex: 10 + index,
