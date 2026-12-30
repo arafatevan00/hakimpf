@@ -67,7 +67,7 @@ export function AboutStats() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1217px] px-4 sm:px-6 lg:px-0">
+      <div className="relative z-10 mx-auto max-w-[1217px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">
         {/* Badge: • UI UX Designer (6273:376) */}
         <div className="inline-flex items-center gap-[12px]">
           <span className="h-[10px] w-[10px] rounded-full bg-white" />

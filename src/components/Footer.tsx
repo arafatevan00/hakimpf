@@ -53,7 +53,7 @@ export function Footer() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0">
+      <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1320px]">
         {/* Headline Row matching Figma 6286:10284 + inline badge 6286:10276 */}
         <div className="flex flex-col items-start">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-12 lg:gap-x-[76px]">
@@ -211,7 +211,7 @@ export function Footer() {
             className="bg-clip-text whitespace-nowrap text-center font-bold leading-[1.15] tracking-[-0.055em] text-transparent"
             style={{
               fontFamily: "var(--font-ubuntu)",
-              fontSize: "clamp(52px, 15.8vw, 236px)",
+              fontSize: "clamp(40px, 14.5vw, 236px)",
               backgroundImage:
                 "linear-gradient(96deg, #e7d4ff 0%, #c89bff 22%, #e6d2ff 38%, #c596ff 54%, #ecdeff 72%, #ffffff 90%, #f5ecff 100%)",
             }}

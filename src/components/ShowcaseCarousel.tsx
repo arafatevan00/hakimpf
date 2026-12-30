@@ -54,7 +54,7 @@ export function ShowcaseCarousel() {
       />
 
       {/* Header bar overlapping the seam (@abdulhakim badge + prev/next arrows) */}
-      <div className="relative z-10 mx-auto flex max-w-[1217px] items-center justify-between px-4 sm:px-6 lg:px-0">
+      <div className="relative z-10 mx-auto flex max-w-[1217px] items-center justify-between px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">
         <div className="-mt-[22px] inline-flex items-center rounded-[12px] border border-white/12 bg-[#232028]/95 px-5 py-2.5 text-[15px] font-medium tracking-[-0.01em] text-white shadow-lg backdrop-blur-md">
           @abdulhakim
         </div>
@@ -100,7 +100,7 @@ export function ShowcaseCarousel() {
       </div>
 
       {/* Container-aligned auto-scrolling strip matching Figma @abdulhakim & arrows */}
-      <div className="relative z-10 mx-auto mt-10 max-w-[1217px] px-4 sm:px-6 lg:px-0">
+      <div className="relative z-10 mx-auto mt-10 max-w-[1217px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">
         <div
           ref={scrollerRef}
           onMouseEnter={() => setPaused(true)}

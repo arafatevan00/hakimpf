@@ -39,8 +39,8 @@ export function CtaBanner() {
           }}
         />
 
-        {/* Content aligned directly with ABDUL HAKIM navbar logo (max-w-[1217px]) */}
-        <div className="relative z-10 mx-auto grid h-full max-w-[1217px] grid-cols-1 items-end gap-8 px-4 pt-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-4 lg:px-0 lg:pt-0">
+        {/* Content aligned directly with ABDUL HAKIM navbar logo (max-w-[1217px], scales on 2xl) */}
+        <div className="relative z-10 mx-auto grid h-full max-w-[1217px] grid-cols-1 items-end gap-8 px-5 pt-14 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-4 xl:px-0 2xl:max-w-[1380px] lg:pt-0">
           {/* Left Copy */}
           <div className="pb-6 lg:col-span-7 lg:pb-0">
             <h2 className="max-w-[628px] text-[32px] font-semibold leading-[1.12] tracking-[-0.04em] text-white sm:text-[42px] lg:text-[48px] lg:leading-[54px]">
@@ -80,9 +80,9 @@ export function CtaBanner() {
             </div>
           </div>
 
-          {/* Right Portrait — exact Figma 6281:7894 transparent full-body cutout cropped flush to bottom */}
+          {/* Right Portrait — locked aspect-[434/459] prevents squishing/flattening on narrow phones! */}
           <div className="flex justify-center self-end lg:col-span-5 lg:justify-end">
-            <div className="relative h-[360px] w-[340px] overflow-hidden sm:h-[420px] sm:w-[398px] lg:h-[459px] lg:w-[434px]">
+            <div className="relative aspect-[434/459] w-full max-w-[320px] shrink-0 overflow-hidden sm:max-w-[398px] lg:max-w-[434px]">
               <img
                 src="/images/cta/cta-portrait-raw.png"
                 alt="Abdul Hakim - Product Designer"

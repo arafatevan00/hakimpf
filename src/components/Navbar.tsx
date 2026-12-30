@@ -26,7 +26,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:pt-5">
       <div
-        className={`mx-auto flex max-w-[1257px] items-center justify-between rounded-[16px] border px-5 py-2.5 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`mx-auto flex max-w-[1257px] items-center justify-between rounded-[16px] border px-5 py-2.5 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:max-w-[1400px] ${
           scrolled
             ? "border-purple-300/18 bg-[#0c031b]/86 shadow-[0_10px_28px_rgba(0,0,0,0.42)]"
             : "border-transparent bg-transparent shadow-none"

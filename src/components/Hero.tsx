@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090014] lg:max-h-[920px]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090014] lg:max-h-[920px] 2xl:max-h-[1000px]"
     >
       {/* 1. Exact Figma Hero Glows using pure zero-lag CSS radial gradients with exact SVG hex colors */}
       {/* Single continuous smooth vertical left-side purple glow (zero dark gap at UI UX Designer) */}
@@ -65,7 +65,7 @@ export function Hero() {
       />
 
       {/* 4. Main Content Grid — responsive for BOTH laptops & large monitors */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1217px] flex-1 grid-cols-1 items-end gap-8 px-4 pt-24 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-4 lg:px-0 lg:pt-20">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1217px] flex-1 grid-cols-1 items-end gap-8 px-5 pt-24 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-4 xl:px-0 2xl:max-w-[1380px] lg:pt-20">
         {/* Left Copy */}
         <div className="self-center pb-4 pt-6 lg:col-span-6 lg:pb-10 lg:pt-0">
           {/* Badge: • UI UX Designer */}
@@ -77,7 +77,7 @@ export function Hero() {
           </div>
 
           {/* Heading */}
-          <h1 className="mt-4 text-[44px] font-medium capitalize leading-[1.03] tracking-[-0.06em] text-white sm:text-[64px] lg:mt-5 lg:text-[74px] xl:text-[84px]">
+          <h1 className="mt-4 text-[42px] font-medium capitalize leading-[1.03] tracking-[-0.06em] text-white sm:text-[64px] lg:mt-5 lg:text-[74px] xl:text-[84px] 2xl:text-[92px]">
             I&apos;m Abdul Hakim
           </h1>
 
@@ -134,11 +134,11 @@ export function Hero() {
 
         {/* Right Portrait — 100% crisp hair/head; dark shadow strictly over the bottom-right coat cut */}
         <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
-          <div className="relative w-full max-w-[420px] sm:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px]">
+          <div className="relative w-full max-w-[400px] sm:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] 2xl:max-w-[640px]">
             <img
               src="/images/hero-portrait-raw1.png"
               alt="Abdul Hakim - Product Designer portrait"
-              className="h-auto max-h-[56svh] w-full object-contain object-bottom lg:max-h-[calc(100svh-104px)] xl:max-h-[700px]"
+              className="h-auto max-h-[54svh] w-full object-contain object-bottom lg:max-h-[calc(100svh-104px)] xl:max-h-[700px] 2xl:max-h-[780px]"
             />
             {/* Ultra-soft seamless fade over the right coat shoulder (no visible rim/line!) */}
             <div

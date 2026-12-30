@@ -45,7 +45,7 @@ export function Journey() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1131px] px-4 sm:px-6 xl:px-0">
+      <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1280px]">
         {/* Heading matching Figma 6273:557 */}
         <h2 className="max-w-[780px] text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] text-white sm:text-[46px] lg:text-[54px]">
           A Creatibuz Studio Journey —
@@ -54,7 +54,7 @@ export function Journey() {
         </h2>
 
         {/* 2-Column Layout matching exact Figma coordinates: 447px portrait + 57px gap + 627px text */}
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-[52px] lg:grid-cols-[minmax(340px,447px)_minmax(0,627px)] lg:gap-10 xl:grid-cols-[447px_627px] xl:gap-[57px]">
+        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-[52px] lg:grid-cols-[minmax(340px,447px)_minmax(0,627px)] lg:gap-10 xl:grid-cols-[447px_627px] xl:gap-[57px] 2xl:grid-cols-[480px_minmax(0,700px)] 2xl:gap-[72px]">
           {/* Left Portrait Card — Exact 2x high-res Figma export (6283:8768, 447x601) */}
           <div className="relative mx-auto aspect-[447/601] w-full max-w-[447px] overflow-hidden rounded-[20px] shadow-[0_24px_70px_rgba(88,24,180,0.28)] lg:mx-0">
             <img

@@ -95,7 +95,7 @@ export function Blog() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1185px] px-4 sm:px-6 xl:px-0">
+      <div className="relative z-10 mx-auto max-w-[1185px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1360px]">
         {/* Heading Block matching Figma 6273:6590 */}
         <div className="flex flex-col items-center text-center">
           <div className="relative inline-flex h-[36px] items-center justify-center gap-[8px] overflow-hidden rounded-[10px] border border-[#9c4fff33] px-[16px] shadow-[inset_1px_-2px_3px_0px_#9c4fff40]">

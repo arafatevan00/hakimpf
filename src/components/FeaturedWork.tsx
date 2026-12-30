@@ -116,7 +116,7 @@ export function FeaturedWork() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-0">
+      <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">
         {/* Centered Header matching Figma 6273:2206 */}
         <div className="mx-auto max-w-[820px] text-center">
           <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#9c4fff33] bg-gradient-to-l from-[#110522] to-[#381960] px-4 py-2 font-inter text-[14px] font-normal text-[#e5d1ff] shadow-[inset_1px_-2px_3px_0px_#9c4fff40]">
@@ -145,7 +145,7 @@ export function FeaturedWork() {
             return (
               <article
                 key={project.id}
-                className="sticky overflow-hidden rounded-[20px] border-[4px] border-white/10 bg-[#240551] shadow-[0_-10px_40px_rgba(0,0,0,0.45)] sm:border-[5px]"
+                className="overflow-hidden rounded-[20px] border-[4px] border-white/10 bg-[#240551] shadow-[0_-10px_40px_rgba(0,0,0,0.45)] sm:border-[5px] md:sticky"
                 style={{
                   top: `${stickyTop}px`,
                   zIndex: 10 + index,

@@ -91,7 +91,7 @@ export function Experiences() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-0">
+      <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1320px]">
         {/* Centered Header matching Figma 6281:8227 & 6281:8231 */}
         <div className="mx-auto max-w-[780px] text-center">
           <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#9c4fff33] bg-gradient-to-l from-[#110522] to-[#381960] px-4 py-2 font-inter text-[14px] font-normal text-[#e5d1ff] shadow-[inset_1px_-2px_3px_0px_#9c4fff40]">
