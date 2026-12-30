@@ -172,7 +172,7 @@ export function Services() {
                   onMouseLeave={clearHoverTimer}
                   className={`relative overflow-hidden transition-[border-radius,border-color,background-color,box-shadow] duration-300 ease-out ${
                     isOpen
-                      ? "rounded-[22px] border border-[#9c4fff38] bg-[#06000d] shadow-[inset_0px_0px_18px_0px_#9c4fff33] sm:rounded-[25px]"
+                      ? "rounded-[22px] border border-[#9c4fff45] bg-[#0e0220] shadow-[inset_0px_0px_22px_0px_#9c4fff38] sm:rounded-[25px]"
                       : "rounded-[12px] border border-[#563c7e] bg-gradient-to-b from-[#331d4e33] to-[#150b21cc] hover:border-[#8b5cf6]"
                   }`}
                 >
@@ -187,14 +187,14 @@ export function Services() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "radial-gradient(ellipse 68% 78% at 86% 6%, rgba(124, 42, 232, 0.72) 0%, rgba(92, 24, 184, 0.34) 42%, transparent 78%)",
+                          "radial-gradient(ellipse 84% 92% at 86% 6%, rgba(128, 46, 236, 0.72) 0%, rgba(96, 28, 192, 0.36) 44%, rgba(62, 16, 134, 0.14) 72%, transparent 92%)",
                       }}
                     />
                     <div
                       className="absolute inset-0"
                       style={{
                         background:
-                          "radial-gradient(ellipse 62% 68% at 80% 78%, rgba(108, 32, 214, 0.32) 0%, rgba(82, 20, 168, 0.14) 46%, transparent 78%)",
+                          "radial-gradient(ellipse 88% 82% at 40% 78%, rgba(104, 28, 208, 0.24) 0%, rgba(74, 18, 156, 0.14) 52%, transparent 86%)",
                       }}
                     />
                     <div
@@ -238,8 +238,8 @@ export function Services() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center text-[22px] font-light leading-none transition-transform duration-300 ease-out ${
-                        isOpen ? "rotate-45 text-[#dec4ff]/75" : "text-white/90"
+                      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center text-[22px] font-light leading-none ${
+                        isOpen ? "text-[#dec4ff]/75" : "text-white/90"
                       }`}
                     >
                       +
