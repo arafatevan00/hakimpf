@@ -1,0 +1,140 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+
+const showcaseItems = [
+  {
+    src: "/images/showcase/work-1.png",
+    alt: "Restaurant & Food Delivery Mobile App Design",
+  },
+  {
+    src: "/images/showcase/work-2.png",
+    alt: "SaaS Marketing Website Mockup",
+  },
+  {
+    src: "/images/showcase/work-3.png",
+    alt: "Analytics Dashboard Tablet Showcase",
+  },
+  {
+    src: "/images/showcase/work-4.png",
+    alt: "Fintech Mobile App Showcase",
+  },
+  {
+    src: "/images/showcase/work-5.png",
+    alt: "E-commerce Mobile App UI",
+  },
+];
+
+export function ShowcaseCarousel() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  const handleStep = (direction: "prev" | "next") => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setPaused(true);
+    el.scrollBy({
+      left: direction === "next" ? 360 : -360,
+      behavior: "smooth",
+    });
+  };
+
+  // Duplicate list for seamless infinite right-to-left loop
+  const trackItems = [...showcaseItems, ...showcaseItems];
+
+  return (
+    <section
+      aria-label="Recent portfolio showcase"
+      className="relative bg-[#0b0018] pb-16 pt-0 sm:pb-20"
+    >
+      {/* Clean seam between pure-black AboutStats bottom and #0b0018 canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/[0.06]"
+      />
+
+      {/* Header bar overlapping the seam (@abdulhakim badge + prev/next arrows) */}
+      <div className="relative z-10 mx-auto flex max-w-[1217px] items-center justify-between px-4 sm:px-6 lg:px-0">
+        <div className="-mt-[22px] inline-flex items-center rounded-[12px] border border-white/12 bg-[#232028]/95 px-5 py-2.5 text-[15px] font-medium tracking-[-0.01em] text-white shadow-lg backdrop-blur-md">
+          @abdulhakim
+        </div>
+
+        <div className="-mt-[18px] flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => handleStep("prev")}
+            aria-label="Scroll showcase left"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleStep("next")}
+            aria-label="Scroll showcase right"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Container-aligned auto-scrolling strip matching Figma @abdulhakim & arrows */}
+      <div className="relative z-10 mx-auto mt-10 max-w-[1217px] px-4 sm:px-6 lg:px-0">
+        <div
+          ref={scrollerRef}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="showcase-marquee-wrapper relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
+          }}
+        >
+          <div
+            className="animate-showcase-marquee flex w-max gap-4 sm:gap-5"
+            style={{
+              animationPlayState: paused ? "paused" : "running",
+            }}
+          >
+            {trackItems.map((item, idx) => (
+              <div
+                key={`${item.src}-${idx}`}
+                className="group relative h-[175px] w-[230px] shrink-0 overflow-hidden rounded-[16px] border border-white/10 bg-[#120624] sm:h-[192px] sm:w-[252px] lg:h-[200px] lg:w-[266px]"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

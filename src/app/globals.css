@@ -1,26 +1,177 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #090014;
+  --color-foreground: #ffffff;
+  --color-accent: #8b2cf5;
+  --color-accent-light: #d940ff;
+  --color-surface: #0d051c;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif-italic: var(--font-dm-serif), Georgia, serif;
+  --font-serif-display: var(--font-dm-serif-text), Georgia, serif;
+  --font-ubuntu: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #090014;
+  color: #ffffff;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: #6d1ef0 #090014;
+}
+
+/* Custom sleek dark-violet scrollbar matching site palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9d3eff 0%, #5b0cd6 100%);
+  border-radius: 9999px;
+  border: 2px solid #090014;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c06cff 0%, #7d22f5 100%);
+}
+
+/* Exact Figma primary CTA button style */
+.figma-btn-primary {
+  background: linear-gradient(180deg, #d940ff 0%, #6505e0 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 15px;
+  box-shadow: 0px 1px 0px 1px #6f0eea;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.figma-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.figma-btn-primary:active {
+  transform: translateY(0px);
+}
+
+/* Zero-lag single-layer vertical curtain using pre-rotated Figma texture */
+.hero-curtain-layer {
+  background-image: url("/images/curtain-vertical.png");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 93.375px 100%;
+  mix-blend-mode: overlay;
+  opacity: 1;
+  filter: contrast(1.68);
+}
+
+.hero-curtain-depth {
+  background-image: url("/images/curtain-vertical.png");
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 93.375px 100%;
+  mix-blend-mode: multiply;
+  opacity: 0.68;
+}
+
+/* Subtle 80px grid for lower sections (Journey, etc.) */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.085) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.bg-grid-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(25, 10, 48, 0.65) 0%, rgba(12, 4, 26, 0.8) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.btn-purple-glow {
+  background: linear-gradient(180deg, #d940ff 0%, #6505e0 100%);
+  box-shadow: 0px 1px 0px 1px #6f0eea, 0 0 24px rgba(139, 44, 245, 0.45);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-purple-glow:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Smooth zero-lag GPU marquee for @abdulhakim showcase carousel */
+@keyframes showcaseMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-showcase-marquee {
+  animation: showcaseMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.showcase-marquee-wrapper:hover .animate-showcase-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle, gentle breathing cross-star grid-intersection glow */
+@keyframes starPulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+}
+
+.animate-star-pulse {
+  animation: starPulse 5.6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-pulse,
+  .animate-showcase-marquee {
+    animation: none;
+  }
 }
