@@ -285,7 +285,7 @@ html.is-loading::-webkit-scrollbar-thumb {
   }
 }
 
-/* Crisp expanding water-drop ripple ring for Hero corners & AboutStats dots */
+/* Crisp expanding water-drop ripple ring for Hero corners */
 @keyframes waterRippleDrop {
   0% {
     transform: translate3d(-50%, -50%, 0) scale(0.08);
@@ -300,21 +300,6 @@ html.is-loading::-webkit-scrollbar-thumb {
   100% {
     transform: translate3d(-50%, -50%, 0) scale(1.45);
     opacity: 0;
-  }
-}
-
-@keyframes aboutSideSweep {
-  0% {
-    transform: translate3d(-65%, 0, 0);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translate3d(65%, 0, 0);
-    opacity: 0.75;
-  }
-  100% {
-    transform: translate3d(-65%, 0, 0);
-    opacity: 0.2;
   }
 }
 
@@ -338,16 +323,6 @@ html.is-loading::-webkit-scrollbar-thumb {
   will-change: transform, opacity;
 }
 
-.animate-about-ripple {
-  animation: waterRippleDrop 5.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  will-change: transform, opacity;
-}
-
-.animate-about-sweep {
-  animation: aboutSideSweep 9s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-curtain-layer,
   .hero-curtain-depth,
@@ -356,9 +331,7 @@ html.is-loading::-webkit-scrollbar-thumb {
   .animate-hero-glow-left,
   .animate-hero-glow-right,
   .animate-hero-curtain-wave,
-  .animate-hero-ripple,
-  .animate-about-ripple,
-  .animate-about-sweep {
+  .animate-hero-ripple {
     animation: none;
   }
 }
