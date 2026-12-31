@@ -143,6 +143,9 @@ export function BookingModal({
     loadCalEmbedScript()
       .then((Cal) => {
         if (cancelled) return;
+        const isMobile = window.innerWidth < 640;
+        const calLayout = isMobile ? "column_view" : "month_view";
+
         Cal("init", CAL_NAMESPACE, { origin: "https://app.cal.com" });
         const nsCal = Cal.ns?.[CAL_NAMESPACE];
         const target = nsCal ?? Cal;
@@ -151,7 +154,7 @@ export function BookingModal({
           elementOrSelector: container,
           calLink: CAL_LINK,
           config: {
-            layout: "month_view",
+            layout: calLayout,
             theme: "dark",
           },
         });
@@ -161,8 +164,8 @@ export function BookingModal({
           styles: {
             branding: { brandColor: "#8B2CF5" },
           },
-          hideEventTypeDetails: false,
-          layout: "month_view",
+          hideEventTypeDetails: isMobile,
+          layout: calLayout,
         });
 
         // Safety fallback so spinner never gets stuck
@@ -239,8 +242,8 @@ export function BookingModal({
           </button>
         </div>
 
-        {/* Official Cal.com Inline Embed Container */}
-        <div className="relative min-h-0 flex-1 overflow-y-auto bg-[#0E0F12]">
+        {/* Official Cal.com Inline Embed Container — full 100% width on mobile & desktop */}
+        <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#0E0F12]">
           {!ready && !failed && (
             <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0E0F12]">
               <div className="h-9 w-9 animate-spin rounded-full border-2 border-purple-400/25 border-t-[#9c4fff]" />
@@ -268,7 +271,7 @@ export function BookingModal({
           ) : (
             <div
               ref={containerRef}
-              className={`min-h-full w-full transition-opacity duration-300 ${
+              className={`min-h-full w-full min-w-0 transition-opacity duration-300 [&_iframe]:!w-full [&_iframe]:!min-w-full [&_iframe]:!max-w-full [&_iframe]:!border-0 ${
                 ready ? "opacity-100" : "opacity-0"
               }`}
             />

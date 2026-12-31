@@ -4,9 +4,7 @@ interface BlogPost {
   id: string;
   category: string;
   readingTime: string;
-  date: string;
   title: string;
-  excerpt: string;
   image: string;
   href: string;
   author: {
@@ -16,31 +14,39 @@ interface BlogPost {
   };
 }
 
-const POSTS: BlogPost[] = [
+const FEATURED_POST: BlogPost = {
+  id: "ai-saas-landing-page-design",
+  category: "AI Landing Page",
+  readingTime: "7 min read",
+  title: "AI SaaS Landing Page Design: How to Convert Visitors Into Users",
+  image: "/images/blog/blog-saas-landing.webp",
+  href: "https://creatibuzstudio.com/blogs/ai-saas-landing-page-design",
+  author: {
+    name: "Md Abdul Hakim",
+    role: "Founder & CEO",
+    avatar: "/images/blog/author-hakim.webp",
+  },
+};
+
+const SIDE_POSTS: BlogPost[] = [
   {
-    id: "ai-saas-landing-page-design",
-    category: "AI Landing Page",
-    readingTime: "7 min read",
-    date: "Oct 4, 2026",
-    title: "AI SaaS Landing Page Design: How to Convert Visitors Into Users",
-    excerpt:
-      "Learn AI SaaS landing page design best practices. Create high-converting pages with clear messaging, product demos, social proof, and strong CTAs.",
-    image: "/images/blog/blog-saas-landing.webp",
-    href: "https://creatibuzstudio.com/blogs/ai-saas-landing-page-design",
+    id: "ai-design-system-scale-ai-product-design",
+    category: "AI Design System",
+    readingTime: "8 min read",
+    title: "AI Design System: How to Scale AI Product Design",
+    image: "/images/blog/blog-design-system.webp",
+    href: "https://creatibuzstudio.com/blogs/ai-design-system-scale-ai-product-design",
     author: {
-      name: "Md Abdul Hakim",
-      role: "Founder & CEO",
-      avatar: "/images/blog/author-hakim.webp",
+      name: "Md Golam Rabbi",
+      role: "Full Stack Developer",
+      avatar: "/images/blog/author-rabbi.webp",
     },
   },
   {
     id: "ai-ux-mistakes-reduce-product-adoption",
     category: "AI UX Mistakes",
     readingTime: "6 min read",
-    date: "Oct 2, 2026",
     title: "10 AI UX Mistakes That Reduce Product Adoption",
-    excerpt:
-      "Avoid common AI UX mistakes. Learn how vague outputs, poor onboarding, weak trust signals, and missing recovery paths reduce AI product adoption.",
     image: "/images/blog/blog-ux-mistakes.webp",
     href: "https://creatibuzstudio.com/blogs/ai-ux-mistakes-reduce-product-adoption",
     author: {
@@ -57,7 +63,7 @@ export function Blog() {
       id="blog"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid (feathered cleanly below top edge) */}
+      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
       <img
         src="/images/services/tiles-bg.png"
         alt=""
@@ -85,7 +91,7 @@ export function Blog() {
         }}
       />
 
-      {/* Soft deep-violet ambient glows matching site palette (zero top-edge clipping) */}
+      {/* Soft deep-violet ambient glows matching site palette */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -101,7 +107,7 @@ export function Blog() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[140px] bg-gradient-to-b from-[#0b0018] via-[#0b0018]/65 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1185px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1360px]">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1360px]">
         {/* Heading Block matching creatibuzstudio.com */}
         <div className="flex flex-col items-center text-center">
           <div className="relative inline-flex h-[36px] items-center justify-center gap-[8px] overflow-hidden rounded-[10px] border border-[#9c4fff33] px-[16px] shadow-[inset_1px_-2px_3px_0px_#9c4fff40]">
@@ -135,59 +141,129 @@ export function Blog() {
           </p>
         </div>
 
-        {/* Abdul Hakim's 2 Live Creatibuz Studio Blog Cards — Image LEFT, Content & Author RIGHT */}
-        <div className="mx-auto mt-12 flex max-w-[980px] flex-col gap-6 sm:mt-14 lg:gap-7">
-          {POSTS.map((post) => (
-            <a
-              key={post.id}
-              href={post.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative grid grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] md:grid-cols-[44%_minmax(0,1fr)]"
+        {/* Exact Bento Grid matching creatibuzstudio.com: Left Tall Featured + Right 2 Stacked (Image LEFT, Text RIGHT) */}
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-12 lg:gap-6">
+          {/* Left Tall Featured Card */}
+          <a
+            href={FEATURED_POST.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] lg:col-span-5"
+          >
+            {/* Subtle dotted top wash */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 mix-blend-screen"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 55%, transparent 80%)",
+                maskImage:
+                  "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 55%, transparent 80%)",
+              }}
             >
-              {/* Subtle ambient glow behind card bleeding from left image side */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 58% 85% at 18% 50%, rgba(124, 34, 240, 0.24) 0%, rgba(62, 14, 134, 0.10) 52%, transparent 82%)",
-                }}
+              <img
+                src="/images/dot-pattern.png"
+                alt=""
+                className="h-full w-full rotate-180 object-cover opacity-35"
+                style={{ filter: "invert(1)" }}
               />
+            </div>
 
-              {/* Left Thumbnail Image */}
-              <div className="relative z-10 p-3.5 pb-0 md:p-4 md:pr-0">
-                <div className="relative h-full min-h-[210px] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
+            {/* Bottom purple ambient glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 85% 60% at 50% 95%, rgba(124, 34, 240, 0.36) 0%, rgba(62, 14, 134, 0.14) 52%, transparent 82%)",
+              }}
+            />
+
+            {/* Top Copy */}
+            <div className="relative z-10 p-7 sm:p-8">
+              <p className="text-[13.5px] font-medium text-[#c59bfd]">
+                {FEATURED_POST.category}
+              </p>
+
+              <h3 className="mt-4 text-[26px] font-semibold leading-[1.2] tracking-[-0.025em] text-white transition-colors group-hover:text-[#eadcff] sm:text-[31px]">
+                {FEATURED_POST.title}
+              </h3>
+
+              <div className="mt-7">
+                <span className="relative inline-flex h-[48px] items-center gap-3 overflow-hidden rounded-[14px] border border-white/40 bg-gradient-to-b from-[#9440ff] to-[#6505e0] pl-5 pr-2.5 font-inter text-[15px] font-medium text-white shadow-[0_1px_0_1px_#6f0eea,0_8px_24px_rgba(148,64,255,0.35)] transition-all duration-200 group-hover:brightness-110">
+                  <span>Read Article</span>
+                  <span className="inline-flex h-[32px] w-[32px] items-center justify-center rounded-[9px] bg-black/30">
+                    <img
+                      src="/images/arrow-white.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="h-[18px] w-[18px] -rotate-45"
+                    />
+                  </span>
+                </span>
               </div>
+            </div>
 
-              {/* Right Content + Author + Read Article */}
-              <div className="relative z-10 flex flex-col justify-between gap-6 p-6 sm:p-7 lg:p-8">
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-[#c59bfd]">
-                    <span>{post.category}</span>
-                    <span className="text-white/30">•</span>
-                    <span className="text-white/60">{post.readingTime}</span>
+            {/* Bottom Cover Image */}
+            <div className="relative z-10 mt-2 overflow-hidden px-3 pb-3">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
+                <img
+                  src={FEATURED_POST.image}
+                  alt={FEATURED_POST.title}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+            </div>
+          </a>
+
+          {/* Right Stacked 2 Horizontal Cards — Image on LEFT, Title & Author on RIGHT */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            {SIDE_POSTS.map((post) => (
+              <a
+                key={post.id}
+                href={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative grid flex-1 grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] sm:grid-cols-[44%_minmax(0,1fr)]"
+              >
+                {/* Soft purple glow behind left thumbnail edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 62% 90% at 18% 50%, rgba(124, 34, 240, 0.25) 0%, rgba(62, 14, 134, 0.10) 52%, transparent 82%)",
+                  }}
+                />
+
+                {/* Left Thumbnail Image */}
+                <div className="relative z-10 p-3 pb-0 sm:p-3.5 sm:pr-0">
+                  <div className="relative h-full min-h-[185px] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                </div>
+
+                {/* Right Content & Author Avatar */}
+                <div className="relative z-10 flex flex-col justify-between gap-5 p-6 sm:p-6 lg:p-7">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-[#c59bfd]">
+                      <span>{post.category}</span>
+                      <span className="text-white/30">•</span>
+                      <span className="text-white/60">{post.readingTime}</span>
+                    </div>
+
+                    <h3 className="mt-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] text-white transition-colors group-hover:text-[#eadcff] sm:text-[22px] lg:text-[24px]">
+                      {post.title}
+                    </h3>
                   </div>
 
-                  <h3 className="mt-3 text-[21px] font-semibold leading-[1.28] tracking-[-0.02em] text-white transition-colors group-hover:text-[#eadcff] sm:text-[24px] lg:text-[26px]">
-                    {post.title}
-                  </h3>
-
-                  <p className="mt-3 line-clamp-2 text-[14.5px] leading-[1.6] text-white/65 sm:text-[15px]">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                {/* Bottom Row: Author Info + Read Article Arrow */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                  {/* Author Row */}
                   <div className="flex items-center gap-3">
-                    <div className="h-[40px] w-[40px] shrink-0 overflow-hidden rounded-full border border-purple-300/30 bg-[#1c083a]">
+                    <div className="h-[38px] w-[38px] shrink-0 overflow-hidden rounded-full border border-purple-300/30 bg-[#1c083a]">
                       <img
                         src={post.author.avatar}
                         alt={post.author.name}
@@ -203,22 +279,10 @@ export function Blog() {
                       </p>
                     </div>
                   </div>
-
-                  <span className="relative inline-flex h-[44px] items-center gap-2.5 overflow-hidden rounded-[12px] border border-white/35 bg-gradient-to-b from-[#9440ff] to-[#6505e0] pl-4 pr-2 font-inter text-[14px] font-medium text-white shadow-[0_1px_0_1px_#6f0eea] transition-all duration-200 group-hover:brightness-110">
-                    <span>Read Article</span>
-                    <span className="inline-flex h-[28px] w-[28px] items-center justify-center rounded-[8px] bg-black/30">
-                      <img
-                        src="/images/arrow-white.svg"
-                        alt=""
-                        aria-hidden="true"
-                        className="h-[16px] w-[16px] -rotate-45"
-                      />
-                    </span>
-                  </span>
                 </div>
-              </div>
-            </a>
-          ))}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
