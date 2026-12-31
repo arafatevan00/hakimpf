@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { CloseIcon, MenuIcon } from "./Icons";
+import { UxAuditModal } from "./UxAuditModal";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -15,6 +16,7 @@ const navLinks = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -70,11 +72,12 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right CTA Button (exact Figma 6273:6601) */}
+        {/* Right CTA Button (exact Figma 6273:6601) — opens UxAuditModal */}
         <div className="hidden items-center md:flex">
-          <Link
-            href="#contact"
-            className="figma-btn-primary relative inline-flex h-[48px] w-[170px] items-center justify-between overflow-hidden pl-[15px] pr-[7px] font-inter text-[15px] font-medium tracking-[-0.4px] text-white lg:h-[52px] lg:w-[177px] lg:pl-[16px] lg:pr-[8px] lg:text-[16px]"
+          <button
+            type="button"
+            onClick={() => setAuditOpen(true)}
+            className="figma-btn-primary relative inline-flex h-[48px] w-[170px] cursor-pointer items-center justify-between overflow-hidden pl-[15px] pr-[7px] font-inter text-[15px] font-medium tracking-[-0.4px] text-white lg:h-[52px] lg:w-[177px] lg:pl-[16px] lg:pr-[8px] lg:text-[16px]"
           >
             <img
               src="/images/btn-gradient.svg"
@@ -93,7 +96,7 @@ export function Navbar() {
                 className="h-[20px] w-[20px] -rotate-45 lg:h-[22px] lg:w-[22px]"
               />
             </span>
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -122,10 +125,13 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="figma-btn-primary mt-3 inline-flex h-[50px] w-full items-center justify-between px-4 font-inter text-[15px] font-medium text-white"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                setAuditOpen(true);
+              }}
+              className="figma-btn-primary mt-3 inline-flex h-[50px] w-full cursor-pointer items-center justify-between px-4 font-inter text-[15px] font-medium text-white"
             >
               <span>Free UX Audit</span>
               <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-black/30">
@@ -136,10 +142,12 @@ export function Navbar() {
                   className="h-[20px] w-[20px] -rotate-45"
                 />
               </span>
-            </Link>
+            </button>
           </nav>
         </div>
       )}
+
+      <UxAuditModal open={auditOpen} onClose={() => setAuditOpen(false)} />
     </header>
   );
 }
