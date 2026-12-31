@@ -208,7 +208,7 @@ export function Footer() {
                 />
               </a>
               <a
-                href="https://dribbble.com/uidesignerhakim"
+                href="https://dribbble.com/creatibuzstudio"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Dribbble"

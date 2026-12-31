@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { SparkleIcon } from "./Icons";
 import { GridCrossStar } from "./GridCrossStar";
 import { TilesBg } from "./TilesBg";
@@ -10,6 +9,7 @@ interface ProjectCard {
   description: string;
   image: string;
   imageAlt: string;
+  href: string;
   stat1Value: string;
   stat1Label: string;
   stat2Value: string;
@@ -25,6 +25,7 @@ const projects: ProjectCard[] = [
       "The design focuses on clear navigation, accessible information, easy service discovery, and a seamless user journey from onboarding to daily tracking. Created a clean, high-contrast mobile experience that keeps users engaged and motivated.",
     image: "/images/work/p1a.png",
     imageAlt: "Fitness and mobile app UI showcase",
+    href: "https://dribbble.com/shots/27297568-Fitness-Health-Mobile-App-Design",
     stat1Value: "92%",
     stat1Label: "Workflow efficiency",
     stat2Value: "78%",
@@ -38,6 +39,7 @@ const projects: ProjectCard[] = [
       "The design focuses on clear navigation, accessible healthcare information, easy service discovery, and a seamless path to appointments and patient support. Created a clean and credible healthcare experience that makes important medical resources effortless to reach.",
     image: "/images/work/p2a.png",
     imageAlt: "Dignity Health responsive healthcare website mockup",
+    href: "https://www.behance.net/gallery/257372103/Medical-Healthcare-Website-Design",
     stat1Value: "92%",
     stat1Label: "Workflow efficiency",
     stat2Value: "78%",
@@ -51,6 +53,7 @@ const projects: ProjectCard[] = [
       "A comprehensive dashboard designed to track active campaigns, donor health, revenue trends, and retention metrics in real time. Built for fast decision-making with clear data hierarchy and modular reporting components.",
     image: "/images/work/p3a.png",
     imageAlt: "Ashray non-profit organization analytics dashboard",
+    href: "https://dribbble.com/shots/27551124-Non-Profit-CRM-Dashboard-Design",
     stat1Value: "94%",
     stat1Label: "Reporting clarity",
     stat2Value: "81%",
@@ -64,6 +67,7 @@ const projects: ProjectCard[] = [
       "A modern e-commerce mobile app designed to make product discovery, browsing, comparison, and purchasing simple, intuitive, and frictionless across the entire shopping journey—reducing checkout friction and boosting conversions.",
     image: "/images/work/p4a.png",
     imageAlt: "E-commerce headset mobile app UI showcase",
+    href: "https://dribbble.com/shots/27303632-Headset-Product-Mobile-App",
     stat1Value: "92%",
     stat1Label: "Workflow efficiency",
     stat2Value: "78%",
@@ -77,6 +81,7 @@ const projects: ProjectCard[] = [
       "A conversion-focused SaaS platform website designed to simplify complex logistics and return workflows, communicate value clearly, build immediate trust, and guide visitors smoothly toward downloading and booking.",
     image: "/images/work/p5a.png",
     imageAlt: "Prosperico SaaS laptop mockup showcase",
+    href: "https://www.behance.net/gallery/257353739/Return-Pickup-Website-Design",
     stat1Value: "76%",
     stat1Label: "Workflow efficiency",
     stat2Value: "78%",
@@ -218,8 +223,10 @@ export function FeaturedWork() {
 
                       {/* Exact Figma View Full Project Button (6281:7950) */}
                       <div className="mt-8">
-                        <Link
-                          href="#contact"
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="figma-btn-primary relative inline-flex h-[52px] w-[201px] items-center justify-between overflow-hidden pl-[17px] pr-[8px] font-inter text-[16px] font-medium tracking-[-0.4px] text-white"
                         >
                           <img
@@ -239,7 +246,7 @@ export function FeaturedWork() {
                               className="h-[22px] w-[22px] -rotate-45"
                             />
                           </span>
-                        </Link>
+                        </a>
                       </div>
                     </div>
 
