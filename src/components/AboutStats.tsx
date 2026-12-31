@@ -179,6 +179,28 @@ export function AboutStats() {
         className="pointer-events-none absolute -right-[120px] top-[22%] h-[367px] w-[388px] max-w-none select-none opacity-80"
       />
 
+      {/* Expanding water-ripple wave illuminating the dot grid (creatibuzstudio.com style) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="animate-about-ripple absolute left-[52%] top-[48%] h-[760px] w-[1120px] rounded-full mix-blend-screen sm:h-[860px] sm:w-[1320px]"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, transparent 32%, rgba(138, 48, 255, 0.10) 48%, rgba(178, 108, 255, 0.34) 56%, rgba(112, 24, 232, 0.16) 64%, transparent 74%)",
+          }}
+        />
+        <div
+          className="animate-about-ripple absolute left-[52%] top-[48%] h-[760px] w-[1120px] rounded-full mix-blend-screen sm:h-[860px] sm:w-[1320px]"
+          style={{
+            animationDelay: "3.75s",
+            background:
+              "radial-gradient(ellipse at center, transparent 34%, rgba(124, 34, 240, 0.08) 50%, rgba(168, 92, 255, 0.28) 58%, rgba(98, 18, 212, 0.12) 66%, transparent 76%)",
+          }}
+        />
+      </div>
+
       {/* Exact Figma Dot Pattern (6273:1136) — delicate, soft & subtle with clear text readability */}
       <div
         aria-hidden="true"

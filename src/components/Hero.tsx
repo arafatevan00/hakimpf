@@ -7,24 +7,24 @@ export function Hero() {
       id="home"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090014] lg:max-h-[920px] 2xl:max-h-[1000px]"
     >
-      {/* 1. Exact Figma Hero Glows using pure zero-lag CSS radial gradients with exact SVG hex colors */}
+      {/* 1. Exact Figma Hero Glows — silky GPU-only drifting ambient purple light */}
       {/* Single continuous smooth vertical left-side purple glow (zero dark gap at UI UX Designer) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 max-md:opacity-55"
+        className="pointer-events-none absolute -inset-[14%] animate-hero-glow-left max-md:opacity-55"
         style={{
           background:
-            "radial-gradient(ellipse 46% 90% at 3% 62%, rgba(156, 94, 239, 0.78) 0%, rgba(116, 32, 242, 0.44) 38%, rgba(64, 12, 148, 0.2) 64%, transparent 86%)",
+            "radial-gradient(ellipse 46% 86% at 14% 60%, rgba(156, 94, 239, 0.80) 0%, rgba(116, 32, 242, 0.44) 38%, rgba(64, 12, 148, 0.2) 64%, transparent 86%)",
         }}
       />
 
       {/* Top-right rich pure electric purple glow (toned down pinkish tint) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 max-md:opacity-65"
+        className="pointer-events-none absolute -inset-[14%] animate-hero-glow-right max-md:opacity-65"
         style={{
           background:
-            "radial-gradient(ellipse 52% 82% at 88% 20%, rgba(116, 25, 245, 0.94) 0%, rgba(92, 14, 224, 0.68) 30%, rgba(46, 6, 128, 0.34) 52%, transparent 80%)",
+            "radial-gradient(ellipse 50% 80% at 84% 26%, rgba(116, 25, 245, 0.94) 0%, rgba(92, 14, 224, 0.68) 30%, rgba(46, 6, 128, 0.34) 52%, transparent 80%)",
         }}
       />
 
@@ -48,7 +48,7 @@ export function Hero() {
         }}
       />
 
-      {/* 2. Zero-lag silky vertical curtain folds (exact Figma curtain-vertical.png, full bleed edge-to-edge) */}
+      {/* 2. Zero-lag silky vertical curtain folds + subtle sweeping silk light wave */}
       <div
         aria-hidden="true"
         className="hero-curtain-layer pointer-events-none absolute inset-0"
@@ -57,6 +57,18 @@ export function Hero() {
         aria-hidden="true"
         className="hero-curtain-depth pointer-events-none absolute inset-0"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
+      >
+        <div
+          className="h-full w-full animate-hero-curtain-wave"
+          style={{
+            background:
+              "linear-gradient(104deg, transparent 22%, rgba(164, 98, 255, 0.14) 44%, rgba(206, 168, 255, 0.22) 50%, rgba(132, 48, 248, 0.12) 56%, transparent 78%)",
+          }}
+        />
+      </div>
 
       {/* 3. Exact Figma Bottom Black Gradient (6273:1324 — 191px, to 75% #090014) */}
       <div

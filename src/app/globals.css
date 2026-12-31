@@ -219,9 +219,97 @@ html.is-loading::-webkit-scrollbar-thumb {
   }
 }
 
+/* Silky GPU-only Hero drifting ambient purple glows (meeting feedback 00:18–00:46) */
+@keyframes heroGlowDriftLeft {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes heroGlowDriftRight {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-7%, -5%, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Soft horizontal silk light wave gliding across the Hero vertical curtain folds */
+@keyframes heroCurtainWave {
+  0% {
+    transform: translate3d(-55%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(55%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Expanding radial water-ripple wave illuminating the AboutStats dot grid (creatibuzstudio.com style) */
+@keyframes aboutDotRipple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.28);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-hero-glow-left {
+  animation: heroGlowDriftLeft 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-glow-right {
+  animation: heroGlowDriftRight 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-curtain-wave {
+  animation: heroCurtainWave 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-about-ripple {
+  animation: aboutDotRipple 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-star-pulse,
-  .animate-showcase-marquee {
+  .animate-tiles-glow,
+  .animate-hero-glow-left,
+  .animate-hero-glow-right,
+  .animate-hero-curtain-wave,
+  .animate-about-ripple {
     animation: none;
   }
 }
