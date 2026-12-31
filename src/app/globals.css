@@ -90,7 +90,6 @@ html.is-loading::-webkit-scrollbar-thumb {
   opacity: 1;
   filter: contrast(1.68);
   animation: curtainSwayA 14s ease-in-out infinite;
-  will-change: transform;
 }
 
 .hero-curtain-depth {
@@ -166,12 +165,10 @@ html.is-loading::-webkit-scrollbar-thumb {
 
 .animate-star-pulse {
   animation: starPulse 5.4s ease-in-out infinite;
-  will-change: opacity, transform;
 }
 
 .animate-tiles-glow {
   animation: tilesStarGlow 5.6s ease-in-out infinite;
-  will-change: opacity;
 }
 
 @keyframes fadeIn {
@@ -277,17 +274,14 @@ html.is-loading::-webkit-scrollbar-thumb {
 
 .animate-hero-glow-left {
   animation: heroGlowDriftLeft 12s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-hero-glow-right {
   animation: heroGlowDriftRight 14s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-hero-ripple {
   animation: waterRippleDrop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

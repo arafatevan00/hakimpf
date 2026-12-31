@@ -6,6 +6,7 @@ export function Hero() {
     <section
       id="home"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#090014] lg:max-h-[920px] 2xl:max-h-[1000px]"
+      style={{ contain: "paint" }}
     >
       {/* 1. Exact Figma Hero Glows — silky GPU-only drifting ambient purple light */}
       {/* Single continuous smooth vertical left-side purple glow (zero dark gap at UI UX Designer) */}
@@ -48,24 +49,24 @@ export function Hero() {
         }}
       />
 
-      {/* 2. Zero-lag silky vertical curtain folds (wide -inset-x-[240px] -> zero black edge gap on right/left!) */}
+      {/* 2. Zero-lag silky vertical curtain folds (-inset-x-[80px] safely exceeds ±24px sway -> zero edge gap!) */}
       <div
         aria-hidden="true"
-        className="hero-curtain-layer pointer-events-none absolute -inset-x-[240px] inset-y-0"
+        className="hero-curtain-layer pointer-events-none absolute -inset-x-[80px] inset-y-0"
       />
       <div
         aria-hidden="true"
-        className="hero-curtain-depth pointer-events-none absolute -inset-x-[240px] inset-y-0"
+        className="hero-curtain-depth pointer-events-none absolute -inset-x-[80px] inset-y-0"
       />
 
-      {/* Slow, soft dissolving corner water-drop ripples (no hard ring border, no heavy blend lag!) */}
+      {/* Slow, soft dissolving corner water-drop ripples (lightweight GPU sizing) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {/* Top-right gentle expanding ripple */}
         <div
-          className="animate-hero-ripple absolute left-[84%] top-[24%] h-[1080px] w-[1080px] rounded-full"
+          className="animate-hero-ripple absolute left-[84%] top-[24%] h-[820px] w-[820px] rounded-full"
           style={{
             background:
               "radial-gradient(circle, transparent 22%, rgba(164, 92, 255, 0.08) 40%, rgba(210, 174, 255, 0.24) 52%, rgba(124, 34, 240, 0.09) 66%, transparent 82%)",
@@ -73,7 +74,7 @@ export function Hero() {
         />
         {/* Bottom-left gentle expanding ripple (staggered 5.5s) */}
         <div
-          className="animate-hero-ripple absolute left-[14%] top-[76%] h-[1020px] w-[1020px] rounded-full"
+          className="animate-hero-ripple absolute left-[14%] top-[76%] h-[780px] w-[780px] rounded-full"
           style={{
             animationDelay: "5.5s",
             background:

@@ -54,17 +54,20 @@ const trackItems = [...showcaseItems, ...showcaseItems];
 const AUTO_SPEED_PX_PER_SEC = 44;
 
 export function ShowcaseCarousel() {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const currentRef = useRef(0);
   const targetRef = useRef(0);
   const setWidthRef = useRef(0);
   const stepWidthRef = useRef(286);
   const hoveredRef = useRef(false);
+  const inViewRef = useRef(true);
   const resumeAtRef = useRef(0);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !section) return;
 
     const measure = () => {
       const firstItem = track.children[0] as HTMLElement | undefined;
@@ -93,6 +96,9 @@ export function ShowcaseCarousel() {
     let lastTime = performance.now();
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (!inViewRef.current) return;
+
       const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
       lastTime = now;
 
@@ -131,10 +137,34 @@ export function ShowcaseCarousel() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (!rafId && inViewRef.current) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    // Pause rAF completely when off-screen so scrolling lower sections stays 60fps light
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        inViewRef.current = visible;
+        if (visible) {
+          startLoop();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(section);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      io.disconnect();
       ro.disconnect();
     };
   }, []);
@@ -149,6 +179,7 @@ export function ShowcaseCarousel() {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Recent portfolio showcase"
       className="relative bg-[#0b0018] pb-16 pt-0 sm:pb-20"
     >

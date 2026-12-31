@@ -151,18 +151,14 @@ export function AboutStats() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[#090014] pt-20 pb-28 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-40"
     >
-      {/* Crisp top-left & right-side Figma purple ambient glows BEHIND the dot grid */}
+      {/* Crisp top-left & right-side Figma purple ambient glows (zero-cost radial-gradients, no heavy live blur!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[110px] -top-[155px] h-[470px] w-[540px] rounded-full bg-[#7816ec]/65 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[80px] bottom-[50px] h-[300px] w-[360px] rounded-full bg-[#520eb0]/35 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[100px] top-[6%] h-[400px] w-[380px] rounded-full bg-[#6414d2]/45 blur-[120px]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 38% 58% at 10% 8%, rgba(120, 22, 236, 0.56) 0%, rgba(82, 14, 176, 0.24) 45%, transparent 78%), radial-gradient(ellipse 30% 42% at 6% 84%, rgba(82, 14, 176, 0.34) 0%, transparent 74%), radial-gradient(ellipse 32% 50% at 96% 24%, rgba(100, 20, 210, 0.42) 0%, rgba(64, 12, 148, 0.16) 46%, transparent 78%)",
+        }}
       />
 
       {/* Exact Figma Gradient Blurs (6273:1134 & 6273:1135) — placed BELOW dots so top-left dots stay crisp! */}

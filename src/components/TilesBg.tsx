@@ -32,11 +32,8 @@ export function TilesBg({
         src="/images/services/tiles-bg.png"
         alt=""
         aria-hidden="true"
-        className={`pointer-events-none animate-tiles-glow select-none ${className}`}
-        style={{
-          ...style,
-          animationDelay: delayA,
-        }}
+        className={`pointer-events-none select-none ${className}`}
+        style={style}
       />
     );
   }
@@ -46,14 +43,12 @@ export function TilesBg({
       aria-hidden="true"
       className={`pointer-events-none select-none aspect-[1154/1740] ${className}`}
     >
+      {/* Static grid layer (zero continuous full-image re-blend cost during scroll!) */}
       <img
         src="/images/services/tiles-bg.png"
         alt=""
-        className={`h-full w-full animate-tiles-glow object-fill ${imgClassName}`}
-        style={{
-          ...style,
-          animationDelay: delayA,
-        }}
+        className={`h-full w-full object-fill ${imgClassName}`}
+        style={style}
       />
       {/* Exact pixel-locked glowing star at baked '+' intersection A (520, 788) */}
       <div
