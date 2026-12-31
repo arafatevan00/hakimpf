@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { BookingTrigger } from "./BookingModal";
 import { GridCrossStar } from "./GridCrossStar";
 import { TilesBg } from "./TilesBg";
 
@@ -66,12 +66,53 @@ export function Journey() {
 
         {/* 2-Column Layout matching exact Figma coordinates: 447px portrait + 57px gap + 627px text */}
         <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-[52px] lg:grid-cols-[minmax(340px,447px)_minmax(0,627px)] lg:gap-10 xl:grid-cols-[447px_627px] xl:gap-[57px] 2xl:grid-cols-[480px_minmax(0,700px)] 2xl:gap-[72px]">
-          {/* Left Portrait Card — Exact 2x high-res Figma export (6283:8768, 447x601) */}
-          <div className="relative mx-auto aspect-[447/601] w-full max-w-[447px] overflow-hidden rounded-[20px] shadow-[0_24px_70px_rgba(88,24,180,0.28)] lg:mx-0">
+          {/* Left Portrait Card — Real transparent cutout on cohesive dark-violet studio backdrop */}
+          <div className="relative mx-auto aspect-[447/601] w-full max-w-[447px] overflow-hidden rounded-[20px] border border-[#9c4fff38] bg-[#0d031d] shadow-[0_24px_70px_rgba(88,24,180,0.28),inset_0_0_28px_rgba(156,79,255,0.16)] lg:mx-0">
+            {/* Deep obsidian-to-royal-violet studio gradient */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 90% 62% at 50% 34%, rgba(124, 34, 240, 0.52) 0%, rgba(72, 16, 152, 0.28) 46%, rgba(11, 2, 26, 0.92) 86%), linear-gradient(180deg, #160630 0%, #0d031d 55%, #060010 100%)",
+              }}
+            />
+
+            {/* Subtle curved light ribbons matching CtaBanner / site design language */}
             <img
-              src="/images/journey-portrait-2x.png"
+              src="/images/cta/cta-lines.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-[0.22] mix-blend-screen"
+            />
+
+            {/* Soft top rim-light aura behind head & shoulders */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 56% 38% at 50% 24%, rgba(182, 128, 255, 0.26) 0%, transparent 72%)",
+              }}
+            />
+
+            {/* Subtle top-edge highlight hairline */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c59bfd]/45 to-transparent"
+            />
+
+            {/* Crisp transparent studio portrait cutout — locked head-to-belt framing at every breakpoint */}
+            <img
+              src="/images/cta/cta-portrait-raw.png"
               alt="Abdul Hakim - Founder of Creatibuz Studio"
-              className="h-full w-full object-cover"
+              className="pointer-events-none absolute left-1/2 top-[4.8%] w-[275%] max-w-none -translate-x-[51.4%] select-none drop-shadow-[0_14px_32px_rgba(0,0,0,0.45)]"
+            />
+
+            {/* Smooth bottom dark vignette blending suit into card base */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-[#060010] via-[#060010]/55 to-transparent"
             />
           </div>
 
@@ -91,12 +132,9 @@ export function Journey() {
               And Conversion-Focused Experiences.
             </p>
 
-            {/* Exact Figma Book a Free Call button (6283:8769 — 38px below text, 48px above portrait bottom) */}
+            {/* Book a Free Call button opening Cal.com BookingModal */}
             <div className="mt-8 lg:mt-[32px] xl:mt-[38px]">
-              <Link
-                href="#contact"
-                className="figma-btn-primary relative inline-flex h-[52px] w-[201px] items-center justify-between overflow-hidden pl-[17px] pr-[8px] font-inter text-[16px] font-medium tracking-[-0.4px] text-white"
-              >
+              <BookingTrigger className="figma-btn-primary relative inline-flex h-[52px] w-[201px] cursor-pointer items-center justify-between overflow-hidden pl-[17px] pr-[8px] font-inter text-[16px] font-medium tracking-[-0.4px] text-white">
                 <img
                   src="/images/btn-gradient.svg"
                   alt=""
@@ -114,7 +152,7 @@ export function Journey() {
                     className="h-[22px] w-[22px] -rotate-45"
                   />
                 </span>
-              </Link>
+              </BookingTrigger>
             </div>
           </div>
         </div>
