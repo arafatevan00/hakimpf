@@ -6,6 +6,24 @@ export function PageLoader() {
   const [phase, setPhase] = useState<"loading" | "fading" | "done">("loading");
 
   useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (phase !== "done") {
+      html.style.overflowY = "hidden";
+      body.style.overflowY = "hidden";
+    } else {
+      html.style.overflowY = "";
+      body.style.overflowY = "";
+    }
+
+    return () => {
+      html.style.overflowY = "";
+      body.style.overflowY = "";
+    };
+  }, [phase]);
+
+  useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
       setPhase("fading");
     }, 900);
