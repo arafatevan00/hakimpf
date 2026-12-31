@@ -9,11 +9,13 @@ export function Journey() {
       id="about"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Left-Top behind portrait corner with pulsing '+' marks */}
+      {/* Exact Figma Tiles Background — Left-Top behind portrait corner with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="0.5s"
         delayB="3.0s"
-        className="absolute -left-[80px] -top-[40px] h-[720px] opacity-90 mix-blend-lighten sm:-left-[30px]"
+        className="absolute -left-[80px] -top-[40px] h-[720px] sm:-left-[30px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
@@ -22,11 +24,13 @@ export function Journey() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Right-Bottom shifted inward with pulsing '+' marks */}
+      {/* Exact Figma Tiles Background — Right-Bottom shifted inward with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="2.1s"
         delayB="4.7s"
-        className="absolute bottom-0 right-[2%] h-[660px] -scale-x-100 opacity-100 mix-blend-lighten lg:right-[6%]"
+        className="absolute bottom-0 right-[2%] h-[660px] -scale-x-100 lg:right-[6%]"
+        imgClassName="opacity-100 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 92% 92% at 44% 52%, black 52%, transparent 96%)",
@@ -50,12 +54,6 @@ export function Journey() {
         duration="6.8s"
         variant="white"
         className="left-[5%] top-[18%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="md"
-        delay="3.5s"
-        duration="7.0s"
-        className="right-[8%] bottom-[22%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1280px]">

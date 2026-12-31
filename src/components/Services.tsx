@@ -116,17 +116,21 @@ export function Services() {
       id="service"
       className="relative overflow-hidden bg-[#0b0018] pb-20 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
     >
-      {/* EXACT Figma Tiles Background PNG — Left Side (crisp boxes + pulsing intersection cross-stars!) */}
+      {/* EXACT Figma Tiles Background PNG — Left Side (crisp boxes + pixel-locked glowing '+' stars!) */}
       <TilesBg
+        showStars
         delayA="0.4s"
         delayB="2.9s"
-        className="absolute -left-[60px] top-[-60px] h-[780px] opacity-95 mix-blend-lighten sm:left-[-20px]"
+        className="absolute -left-[60px] top-[-60px] h-[780px] sm:left-[-20px]"
+        imgClassName="opacity-95 mix-blend-lighten"
       />
-      {/* EXACT Figma Tiles Background PNG — Right Side (mirrored cleanly!) */}
+      {/* EXACT Figma Tiles Background PNG — Right Side (mirrored cleanly with pixel-locked glowing '+' stars!) */}
       <TilesBg
+        showStars
         delayA="1.8s"
         delayB="4.2s"
-        className="absolute -right-[60px] top-[-40px] h-[780px] -scale-x-100 opacity-95 mix-blend-lighten sm:right-[-20px]"
+        className="absolute -right-[60px] top-[-40px] h-[780px] -scale-x-100 sm:right-[-20px]"
+        imgClassName="opacity-95 mix-blend-lighten"
       />
       {/* Subtle lower-left & lower-right seamless fades matching #0b0018 */}
       <div

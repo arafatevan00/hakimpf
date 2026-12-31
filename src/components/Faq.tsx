@@ -55,11 +55,13 @@ export function Faq() {
       id="faq"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid with pulsing '+' marks */}
+      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="0s"
         delayB="2.8s"
-        className="absolute -left-[120px] -top-[40px] h-[680px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
+        className="absolute -left-[120px] -top-[40px] h-[680px] sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 34% 44%, black 42%, transparent 90%)",
@@ -68,11 +70,13 @@ export function Faq() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Upper-right mirrored grid with pulsing '+' marks */}
+      {/* Exact Figma Tiles Background — Upper-right mirrored grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="1.6s"
         delayB="4.1s"
-        className="absolute -right-[140px] -top-[20px] h-[680px] -scale-x-100 opacity-95 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[780px]"
+        className="absolute -right-[140px] -top-[20px] h-[680px] -scale-x-100 sm:-right-[80px] lg:-right-[20px] lg:h-[780px]"
+        imgClassName="opacity-95 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 40% 44%, black 44%, transparent 92%)",
@@ -91,26 +95,7 @@ export function Faq() {
         }}
       />
 
-      {/* Cleanly spaced staggered '+' stars (zero collision with baked tiles-bg '+' marks) */}
-      <GridCrossStar
-        size="md"
-        delay="0s"
-        duration="6.6s"
-        className="left-[5%] top-[18%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="sm"
-        delay="2.1s"
-        duration="7.2s"
-        variant="white"
-        className="left-[6%] top-[62%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="lg"
-        delay="4.2s"
-        duration="6.8s"
-        className="right-[4%] top-[44%] hidden lg:block"
-      />
+      {/* Subtle lower staggered '+' stars (upper area handled by locked TilesBg stars with zero crowding) */}
       <GridCrossStar
         size="sm"
         delay="1.2s"

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { TilesBg } from "./TilesBg";
 
 type ProcessStep = {
   step: string;
@@ -199,11 +200,13 @@ export function DesignProcess() {
           className="pointer-events-none absolute inset-0 z-0 isolate"
           style={{ transform: "translateZ(0)", contain: "strict" }}
         >
-          {/* Exact Figma Tiles Background — Left side with soft glowing '+' star */}
-          <img
-            src="/images/services/tiles-bg.png"
-            alt=""
-            className="absolute -left-[120px] top-[6%] h-[680px] w-auto max-w-none select-none opacity-85 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
+          {/* Exact Figma Tiles Background — Left side with pixel-locked glowing '+' stars */}
+          <TilesBg
+            showStars
+            delayA="0.3s"
+            delayB="2.9s"
+            className="absolute -left-[120px] top-[6%] h-[680px] sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
+            imgClassName="opacity-85 mix-blend-lighten"
             style={{
               WebkitMaskImage:
                 "radial-gradient(ellipse 84% 84% at 36% 48%, black 42%, transparent 90%)",
@@ -212,11 +215,13 @@ export function DesignProcess() {
             }}
           />
 
-          {/* Exact Figma Tiles Background — Right side mirrored cleanly */}
-          <img
-            src="/images/services/tiles-bg.png"
-            alt=""
-            className="absolute -right-[140px] bottom-[-8%] h-[660px] w-auto max-w-none -scale-x-100 select-none opacity-85 mix-blend-lighten sm:-right-[80px] lg:-right-[30px] lg:h-[760px]"
+          {/* Exact Figma Tiles Background — Right side mirrored with pixel-locked glowing '+' stars */}
+          <TilesBg
+            showStars
+            delayA="1.8s"
+            delayB="4.3s"
+            className="absolute -right-[140px] bottom-[-8%] h-[660px] -scale-x-100 sm:-right-[80px] lg:-right-[30px] lg:h-[760px]"
+            imgClassName="opacity-85 mix-blend-lighten"
             style={{
               WebkitMaskImage:
                 "radial-gradient(ellipse 84% 84% at 44% 52%, black 44%, transparent 92%)",

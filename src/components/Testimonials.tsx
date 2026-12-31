@@ -80,11 +80,13 @@ export function Testimonials() {
       id="testimonials"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Left grid behind photo & heading */}
+      {/* Exact Figma Tiles Background — Left grid with pixel-locked glowing stars */}
       <TilesBg
+        showStars
         delayA="0.2s"
         delayB="2.7s"
-        className="absolute -left-[120px] top-[6%] h-[680px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[780px]"
+        className="absolute -left-[120px] top-[6%] h-[680px] sm:-left-[60px] lg:-left-[10px] lg:h-[780px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 36% 48%, black 42%, transparent 90%)",
@@ -93,11 +95,13 @@ export function Testimonials() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Right mirrored grid */}
+      {/* Exact Figma Tiles Background — Right mirrored grid with pixel-locked glowing stars */}
       <TilesBg
+        showStars
         delayA="1.5s"
         delayB="4.0s"
-        className="absolute -right-[140px] top-[12%] h-[660px] -scale-x-100 opacity-90 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[760px]"
+        className="absolute -right-[140px] top-[12%] h-[660px] -scale-x-100 sm:-right-[80px] lg:-right-[20px] lg:h-[760px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 44% 50%, black 44%, transparent 92%)",
@@ -122,7 +126,7 @@ export function Testimonials() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-t from-[#0b0018] via-[#0b0018]/65 to-transparent"
       />
 
-      {/* Staggered sequential glowing '+' stars */}
+      {/* Staggered sequential glowing '+' stars (spaced clear of baked grid stars) */}
       <GridCrossStar
         size="sm"
         delay="0.5s"
@@ -135,12 +139,6 @@ export function Testimonials() {
         delay="2.8s"
         duration="7.0s"
         className="left-[68%] top-[24%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="sm"
-        delay="4.9s"
-        duration="7.4s"
-        className="right-[7%] bottom-[26%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1176px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1340px]">

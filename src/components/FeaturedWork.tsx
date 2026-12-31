@@ -97,11 +97,13 @@ export function FeaturedWork() {
       className="relative bg-[#0b0018] pb-24 pt-16 sm:pb-32 sm:pt-20 lg:pb-36 lg:pt-24"
       style={{ overflowX: "clip" }}
     >
-      {/* Balanced Figma Tiles Background with soft edge masks + pulsing '+' marks */}
+      {/* Balanced Figma Tiles Background with soft edge masks + pixel-locked glowing '+' stars */}
       <TilesBg
+        showStars
         delayA="0.8s"
         delayB="3.4s"
-        className="absolute -left-[80px] top-[0px] h-[660px] opacity-85 mix-blend-lighten sm:-left-[40px]"
+        className="absolute -left-[80px] top-[0px] h-[660px] sm:-left-[40px]"
+        imgClassName="opacity-85 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",
@@ -110,9 +112,11 @@ export function FeaturedWork() {
         }}
       />
       <TilesBg
+        showStars
         delayA="2.2s"
         delayB="4.6s"
-        className="absolute -right-[80px] top-[30px] h-[660px] -scale-x-100 opacity-85 mix-blend-lighten sm:-right-[40px]"
+        className="absolute -right-[80px] top-[30px] h-[660px] -scale-x-100 sm:-right-[40px]"
+        imgClassName="opacity-85 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",
@@ -125,13 +129,6 @@ export function FeaturedWork() {
         delay="1.1s"
         duration="6.8s"
         className="left-[5%] top-[6%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="sm"
-        delay="3.8s"
-        duration="7.4s"
-        variant="white"
-        className="right-[6%] top-[9%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">

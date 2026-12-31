@@ -1,6 +1,5 @@
 import React from "react";
 import { SparkleIcon } from "./Icons";
-import { GridCrossStar } from "./GridCrossStar";
 import { TilesBg } from "./TilesBg";
 
 interface ExperienceCard {
@@ -67,11 +66,13 @@ export function Experiences() {
       id="experience"
       className="relative overflow-hidden bg-[#0b0018] pb-24 pt-20 sm:pb-28 sm:pt-24 lg:pb-32 lg:pt-28"
     >
-      {/* Exact Figma Tiles Background on left & right sides (soft masks + pulsing '+' marks) */}
+      {/* Exact Figma Tiles Background on left & right sides with pixel-locked glowing '+' stars */}
       <TilesBg
+        showStars
         delayA="0.3s"
         delayB="2.8s"
-        className="absolute -left-[60px] top-[-40px] h-[720px] opacity-90 mix-blend-lighten sm:-left-[20px]"
+        className="absolute -left-[60px] top-[-40px] h-[720px] sm:-left-[20px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
@@ -80,28 +81,17 @@ export function Experiences() {
         }}
       />
       <TilesBg
+        showStars
         delayA="1.9s"
         delayB="4.4s"
-        className="absolute -right-[60px] top-[0px] h-[720px] -scale-x-100 opacity-90 mix-blend-lighten sm:-right-[20px]"
+        className="absolute -right-[60px] top-[0px] h-[720px] -scale-x-100 sm:-right-[20px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
           maskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
         }}
-      />
-      <GridCrossStar
-        size="md"
-        delay="1.4s"
-        duration="6.8s"
-        className="left-[7%] top-[26%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="sm"
-        delay="4.2s"
-        duration="7.2s"
-        variant="white"
-        className="right-[8%] top-[32%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1320px]">
