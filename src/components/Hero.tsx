@@ -48,15 +48,17 @@ export function Hero() {
         }}
       />
 
-      {/* 2. Zero-lag silky vertical curtain folds + subtle sweeping silk light wave */}
+      {/* 2. Real swaying vertical velvet curtain folds (oversized -inset-x-[120px] so edges never clip!) */}
       <div
         aria-hidden="true"
-        className="hero-curtain-layer pointer-events-none absolute inset-0"
+        className="hero-curtain-layer pointer-events-none absolute -inset-x-[120px] inset-y-0"
       />
       <div
         aria-hidden="true"
-        className="hero-curtain-depth pointer-events-none absolute inset-0"
+        className="hero-curtain-depth pointer-events-none absolute -inset-x-[120px] inset-y-0"
       />
+
+      {/* Side-to-side sweeping luminous silk wave + shadow traveling across the curtain */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
@@ -65,7 +67,31 @@ export function Hero() {
           className="h-full w-full animate-hero-curtain-wave"
           style={{
             background:
-              "linear-gradient(104deg, transparent 22%, rgba(164, 98, 255, 0.14) 44%, rgba(206, 168, 255, 0.22) 50%, rgba(132, 48, 248, 0.12) 56%, transparent 78%)",
+              "linear-gradient(102deg, transparent 18%, rgba(124, 34, 240, 0.22) 38%, rgba(214, 174, 255, 0.42) 50%, rgba(124, 34, 240, 0.20) 62%, transparent 82%)",
+          }}
+        />
+      </div>
+
+      {/* Alternating corner water-drop ripple rings radiating across the Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
+      >
+        {/* Top-right corner ripple drop */}
+        <div
+          className="animate-hero-ripple absolute left-[84%] top-[24%] h-[780px] w-[780px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, transparent 36%, rgba(164, 92, 255, 0.14) 48%, rgba(226, 198, 255, 0.52) 52%, rgba(132, 42, 248, 0.22) 58%, transparent 68%)",
+          }}
+        />
+        {/* Bottom-left corner ripple drop (staggered) */}
+        <div
+          className="animate-hero-ripple absolute left-[12%] top-[74%] h-[740px] w-[740px] rounded-full"
+          style={{
+            animationDelay: "2.9s",
+            background:
+              "radial-gradient(circle, transparent 36%, rgba(164, 92, 255, 0.14) 48%, rgba(220, 186, 255, 0.48) 52%, rgba(124, 34, 240, 0.20) 58%, transparent 68%)",
           }}
         />
       </div>

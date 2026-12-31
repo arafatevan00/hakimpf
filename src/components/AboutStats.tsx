@@ -179,24 +179,43 @@ export function AboutStats() {
         className="pointer-events-none absolute -right-[120px] top-[22%] h-[367px] w-[388px] max-w-none select-none opacity-80"
       />
 
-      {/* Expanding water-ripple wave illuminating the dot grid (creatibuzstudio.com style) */}
+      {/* Crisp multi-point water-ripple drops + sweeping side-to-side shadow illuminating the dot grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        {/* Horizontal side-to-side glowing wave */}
         <div
-          className="animate-about-ripple absolute left-[52%] top-[48%] h-[760px] w-[1120px] rounded-full mix-blend-screen sm:h-[860px] sm:w-[1320px]"
+          className="animate-about-sweep absolute inset-0 mix-blend-screen"
           style={{
             background:
-              "radial-gradient(ellipse at center, transparent 32%, rgba(138, 48, 255, 0.10) 48%, rgba(178, 108, 255, 0.34) 56%, rgba(112, 24, 232, 0.16) 64%, transparent 74%)",
+              "linear-gradient(96deg, transparent 15%, rgba(132, 42, 248, 0.22) 42%, rgba(208, 152, 255, 0.42) 50%, rgba(124, 34, 240, 0.20) 58%, transparent 85%)",
           }}
         />
+        {/* Drop 1 — left-top */}
         <div
-          className="animate-about-ripple absolute left-[52%] top-[48%] h-[760px] w-[1120px] rounded-full mix-blend-screen sm:h-[860px] sm:w-[1320px]"
+          className="animate-about-ripple absolute left-[20%] top-[28%] h-[780px] w-[780px] rounded-full mix-blend-screen"
           style={{
-            animationDelay: "3.75s",
             background:
-              "radial-gradient(ellipse at center, transparent 34%, rgba(124, 34, 240, 0.08) 50%, rgba(168, 92, 255, 0.28) 58%, rgba(98, 18, 212, 0.12) 66%, transparent 76%)",
+              "radial-gradient(circle, transparent 34%, rgba(152, 68, 255, 0.18) 46%, rgba(224, 192, 255, 0.62) 52%, rgba(124, 34, 240, 0.24) 59%, transparent 70%)",
+          }}
+        />
+        {/* Drop 2 — center */}
+        <div
+          className="animate-about-ripple absolute left-[52%] top-[52%] h-[860px] w-[860px] rounded-full mix-blend-screen"
+          style={{
+            animationDelay: "1.8s",
+            background:
+              "radial-gradient(circle, transparent 34%, rgba(152, 68, 255, 0.16) 46%, rgba(216, 178, 255, 0.56) 52%, rgba(118, 30, 236, 0.22) 59%, transparent 70%)",
+          }}
+        />
+        {/* Drop 3 — right-bottom */}
+        <div
+          className="animate-about-ripple absolute left-[82%] top-[68%] h-[740px] w-[740px] rounded-full mix-blend-screen"
+          style={{
+            animationDelay: "3.6s",
+            background:
+              "radial-gradient(circle, transparent 34%, rgba(152, 68, 255, 0.18) 46%, rgba(224, 192, 255, 0.58) 52%, rgba(124, 34, 240, 0.22) 59%, transparent 70%)",
           }}
         />
       </div>
