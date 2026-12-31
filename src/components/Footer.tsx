@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { BookingTrigger } from "./BookingModal";
 
 const RIB_STRIPS = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -99,10 +99,10 @@ export function Footer() {
               Email
             </p>
             <a
-              href="mailto:hakim@creatibuzstudio.com"
+              href="mailto:ceo@creatibuzstudio.com"
               className="mt-1 inline-block text-[15px] font-normal text-white/85 transition-colors hover:text-white sm:mt-2 sm:text-[19px]"
             >
-              Hakim@Creatibuzstudio.Com
+              ceo@creatibuzstudio.com
             </a>
           </div>
 
@@ -110,12 +110,9 @@ export function Footer() {
             <p className="text-[14px] font-medium text-white/90 sm:text-[18px]">
               Call Me
             </p>
-            <Link
-              href="#contact"
-              className="mt-1 inline-block text-[15px] font-normal text-white/85 transition-colors hover:text-white sm:mt-2 sm:text-[19px]"
-            >
+            <BookingTrigger className="mt-1 inline-block cursor-pointer text-left text-[15px] font-normal text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline sm:mt-2 sm:text-[19px]">
               Book Free Consultation
-            </Link>
+            </BookingTrigger>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-1">
@@ -157,7 +154,9 @@ export function Footer() {
                 />
               </a>
               <a
-                href="#"
+                href="https://www.behance.net/mdabdulhakim20"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Behance"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-white/20 bg-white/10 transition-colors hover:bg-white/20"
               >
