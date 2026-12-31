@@ -36,8 +36,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "End-to-end SaaS and mobile product experiences built from research, clean user flows, and scalable component libraries.",
     tags: ["UX Strategy", "User Flows", "SaaS UI", "Prototyping", "Design Systems"],
-    previewImage: "/images/showcase/work-3.png",
-    previewAlt: "Product design analytics dashboard preview",
+    previewImage: "/images/services/product-design.webp",
+    previewAlt: "MyHome real estate analytics dashboard preview",
   },
   {
     id: "web-app",
@@ -45,8 +45,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "Blazing-fast Next.js websites and responsive web applications engineered to match every pixel of your design.",
     tags: ["Next.js", "TypeScript", "Responsive Web", "Performance", "SEO"],
-    previewImage: "/images/showcase/work-2.png",
-    previewAlt: "Website and app development preview",
+    previewImage: "/images/services/web-app-development.webp",
+    previewAlt: "Jez Salad responsive website design and development preview",
   },
   {
     id: "ux-audit",
@@ -72,8 +72,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "Interactive marketing websites built in Framer with crisp typography, responsive layouts, and smooth micro-interactions.",
     tags: ["Framer", "CMS Setup", "Interactions", "Fast Launch"],
-    previewImage: "/images/showcase/work-5.png",
-    previewAlt: "Framer development showcase preview",
+    previewImage: "/images/services/framer-development.webp",
+    previewAlt: "Herza Media Framer development showcase preview",
   },
 ];
 
