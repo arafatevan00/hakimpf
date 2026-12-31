@@ -170,14 +170,14 @@ html.is-loading::-webkit-scrollbar-thumb {
   }
 }
 
-/* Soft breathing glow specifically for baked '+' marks inside tiles-bg.png */
+/* Soft breathing glow specifically for pure tiles-bg.png (bright ↔ dim, never disappears!) */
 @keyframes tilesStarGlow {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.68;
   }
   50% {
-    opacity: 0.92;
+    opacity: 1;
   }
 }
 
@@ -187,7 +187,7 @@ html.is-loading::-webkit-scrollbar-thumb {
 }
 
 .animate-tiles-glow {
-  animation: tilesStarGlow 4.8s ease-in-out infinite;
+  animation: tilesStarGlow 5.6s ease-in-out infinite;
   will-change: opacity;
 }
 

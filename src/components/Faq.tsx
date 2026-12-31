@@ -91,38 +91,38 @@ export function Faq() {
         }}
       />
 
-      {/* Staggered sequential glowing '+' stars (one lights up smoothly after another) */}
+      {/* Cleanly spaced staggered '+' stars (zero collision with baked tiles-bg '+' marks) */}
       <GridCrossStar
         size="md"
         delay="0s"
         duration="6.6s"
-        className="left-[5%] top-[28%] hidden lg:block"
+        className="left-[5%] top-[18%] hidden lg:block"
       />
       <GridCrossStar
         size="sm"
         delay="2.1s"
         duration="7.2s"
         variant="white"
-        className="left-[8%] top-[54%] hidden lg:block"
+        className="left-[6%] top-[62%] hidden lg:block"
       />
       <GridCrossStar
         size="lg"
         delay="4.2s"
         duration="6.8s"
-        className="right-[6%] top-[24%] hidden lg:block"
+        className="right-[4%] top-[44%] hidden lg:block"
       />
       <GridCrossStar
         size="sm"
         delay="1.2s"
         duration="7.6s"
-        className="right-[9%] bottom-[22%] hidden lg:block"
+        className="right-[6%] bottom-[16%] hidden lg:block"
       />
       <GridCrossStar
         size="md"
         delay="3.4s"
         duration="6.4s"
         variant="white"
-        className="left-[7%] bottom-[16%] hidden lg:block"
+        className="left-[7%] bottom-[12%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1046px] px-4 sm:px-6 lg:px-0">
