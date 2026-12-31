@@ -1,15 +1,132 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+
+const HEADING_PART_1 = "I'm a Product Designer crafting ";
+const HEADING_PART_2 = "Meaningful ";
+const HEADING_PART_3 = "Digital Experiences.";
+const TOTAL_CHARS =
+  HEADING_PART_1.length + HEADING_PART_2.length + HEADING_PART_3.length;
 
 const stats = [
-  { value: "700+", label: "Project Completed" },
-  { value: "500+", label: "Satisfied Customer" },
-  { value: "40+", label: "Trusted Industry" },
-  { value: "06+", label: "Years of Experience" },
+  { target: 700, pad: 0, suffix: "+", label: "Project Completed" },
+  { target: 500, pad: 0, suffix: "+", label: "Satisfied Customer" },
+  { target: 40, pad: 0, suffix: "+", label: "Trusted Industry" },
+  { target: 6, pad: 2, suffix: "+", label: "Years of Experience" },
 ];
 
 export function AboutStats() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasTriggeredRef = useRef(false);
+
+  const [typedCount, setTypedCount] = useState(0);
+  const [typingDone, setTypingDone] = useState(false);
+  const [showCursor, setShowCursor] = useState(false);
+  const [statValues, setStatValues] = useState<number[]>(() =>
+    stats.map(() => 0)
+  );
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let typeTimer: number | null = null;
+    let cursorTimer: number | null = null;
+    let rafId = 0;
+
+    const runOnce = () => {
+      if (hasTriggeredRef.current) return;
+      hasTriggeredRef.current = true;
+
+      if (reducedMotion) {
+        setTypedCount(TOTAL_CHARS);
+        setTypingDone(true);
+        setShowCursor(false);
+        setStatValues(stats.map((s) => s.target));
+        return;
+      }
+
+      // 1. Smooth one-time typing animation (~36ms per character)
+      setShowCursor(true);
+      let idx = 0;
+      const stepType = () => {
+        idx += 1;
+        setTypedCount(idx);
+        if (idx < TOTAL_CHARS) {
+          const ch = (HEADING_PART_1 + HEADING_PART_2 + HEADING_PART_3)[
+            idx - 1
+          ];
+          const delay = ch === "." || ch === "," ? 110 : ch === " " ? 26 : 36;
+          typeTimer = window.setTimeout(stepType, delay);
+        } else {
+          setTypingDone(true);
+          cursorTimer = window.setTimeout(() => setShowCursor(false), 650);
+        }
+      };
+      typeTimer = window.setTimeout(stepType, 120);
+
+      // 2. Smooth one-time ease-out cubic count-up for stats (~1.8s)
+      const startTime = performance.now() + 150;
+      const duration = 1800;
+      const tickStats = (now: number) => {
+        if (now < startTime) {
+          rafId = requestAnimationFrame(tickStats);
+          return;
+        }
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setStatValues(stats.map((s) => Math.round(s.target * eased)));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tickStats);
+        }
+      };
+      rafId = requestAnimationFrame(tickStats);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          runOnce();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (typeTimer !== null) window.clearTimeout(typeTimer);
+      if (cursorTimer !== null) window.clearTimeout(cursorTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const typed1 = HEADING_PART_1.slice(0, Math.min(typedCount, HEADING_PART_1.length));
+  const remAfter1 = Math.max(0, typedCount - HEADING_PART_1.length);
+  const typed2 = HEADING_PART_2.slice(0, Math.min(remAfter1, HEADING_PART_2.length));
+  const remAfter2 = Math.max(0, remAfter1 - HEADING_PART_2.length);
+  const typed3 = HEADING_PART_3.slice(0, Math.min(remAfter2, HEADING_PART_3.length));
+
+  const cursorBar = showCursor ? (
+    <span
+      aria-hidden="true"
+      className={`ml-[2px] inline-block h-[0.82em] w-[3px] translate-y-[0.06em] rounded-full bg-gradient-to-b from-white via-[#d8b4fe] to-[#9333ea] shadow-[0_0_12px_rgba(168,85,247,0.85)] transition-opacity duration-500 ${
+        typingDone ? "opacity-0" : "animate-pulse opacity-100"
+      }`}
+    />
+  ) : null;
+
   return (
-    <section className="relative overflow-hidden bg-[#090014] pt-20 pb-28 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-40">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#090014] pt-20 pb-28 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-40"
+    >
       {/* Crisp top-left & right-side Figma purple ambient glows BEHIND the dot grid */}
       <div
         aria-hidden="true"
@@ -91,14 +208,35 @@ export function AboutStats() {
 
           {/* Right Heading, Bio, Stats */}
           <div className="lg:col-span-9">
-            {/* Heading (6273:392) */}
-            <h2 className="text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[46px] lg:text-[56px] lg:leading-[66px]">
-              I&apos;m a Product Designer crafting{" "}
-              <span className="block sm:inline">
-                Meaningful{" "}
-                <em className="font-[family-name:var(--font-dm-serif)] font-normal italic text-white">
-                  Digital Experiences.
-                </em>
+            {/* Heading (6273:392) — Zero-layout-shift one-time typing animation */}
+            <h2 className="relative text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-[46px] lg:text-[56px] lg:leading-[66px]">
+              {/* Invisible full heading reserves exact height & keeps SEO / screen readers intact */}
+              <span className="invisible select-none">
+                {HEADING_PART_1}
+                <span className="block sm:inline">
+                  {HEADING_PART_2}
+                  <em className="font-[family-name:var(--font-dm-serif)] font-normal italic text-white">
+                    {HEADING_PART_3}
+                  </em>
+                </span>
+              </span>
+
+              {/* Visual typing overlay */}
+              <span aria-hidden="true" className="absolute inset-0">
+                {typed1}
+                {remAfter1 === 0 && cursorBar}
+                {remAfter1 > 0 && (
+                  <span className="block sm:inline">
+                    {typed2}
+                    {remAfter2 === 0 && cursorBar}
+                    {remAfter2 > 0 && (
+                      <em className="font-[family-name:var(--font-dm-serif)] font-normal italic text-white">
+                        {typed3}
+                      </em>
+                    )}
+                    {remAfter2 > 0 && cursorBar}
+                  </span>
+                )}
               </span>
             </h2>
 
@@ -111,18 +249,25 @@ export function AboutStats() {
               that drive results and exceed expectations.
             </p>
 
-            {/* 4 Stat Columns (6273:380 - 6273:389) */}
+            {/* 4 Stat Columns (6273:380 - 6273:389) — Smooth one-time count-up */}
             <div className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-4 lg:mt-14 lg:gap-10">
-              {stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col gap-[10px]">
-                  <span className="text-[38px] font-light leading-none text-white sm:text-[44px] lg:text-[48px]">
-                    {stat.value}
-                  </span>
-                  <span className="text-[15px] font-normal text-white/95 sm:text-[17px]">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
+              {stats.map((stat, i) => {
+                const formatted =
+                  stat.pad > 0
+                    ? String(statValues[i]).padStart(stat.pad, "0")
+                    : String(statValues[i]);
+                return (
+                  <div key={stat.label} className="flex flex-col gap-[10px]">
+                    <span className="tabular-nums text-[38px] font-light leading-none text-white sm:text-[44px] lg:text-[48px]">
+                      {formatted}
+                      {stat.suffix}
+                    </span>
+                    <span className="text-[15px] font-normal text-white/95 sm:text-[17px]">
+                      {stat.label}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
