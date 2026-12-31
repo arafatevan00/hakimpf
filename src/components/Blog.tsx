@@ -240,7 +240,7 @@ export function Blog() {
                 href={post.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative grid flex-1 grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] sm:grid-cols-[48%_minmax(0,1fr)]"
+                className="group relative grid flex-1 grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] sm:grid-cols-[52%_minmax(0,1fr)]"
               >
                 {/* Soft purple glow behind left thumbnail edge */}
                 <div
@@ -252,13 +252,13 @@ export function Blog() {
                   }}
                 />
 
-                {/* Left Thumbnail Image — proper 16:10 framing so zero cover text is clipped */}
-                <div className="relative z-10 flex items-center p-3 pb-0 sm:p-4 sm:pr-0">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
+                {/* Left Thumbnail Image — tight creatibuzstudio.com-style padding, full card height, left-aligned so zero title clipping */}
+                <div className="relative z-10 flex p-2.5 pb-0 sm:p-3 sm:pr-0">
+                  <div className="relative h-full min-h-[190px] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-left transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>

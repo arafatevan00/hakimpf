@@ -72,8 +72,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "Interactive marketing websites built in Framer with crisp typography, responsive layouts, and smooth micro-interactions.",
     tags: ["Framer", "CMS Setup", "Interactions", "Fast Launch"],
-    previewImage: "/images/services/framer-development.webp",
-    previewAlt: "Herza Media Framer development showcase preview",
+    previewImage: "/images/services/framer-development.webp?v=2",
+    previewAlt: "Manage Your Money fintech mobile app preview",
   },
 ];
 
