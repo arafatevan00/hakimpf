@@ -28,6 +28,14 @@ export function PageLoader() {
   }, [phase]);
 
   useEffect(() => {
+    // Always start fresh reloads at Header/Hero (unless opening a specific #section hash)
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+
     const fadeTimer = window.setTimeout(() => {
       setPhase("fading");
     }, 900);

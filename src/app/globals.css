@@ -80,7 +80,7 @@ html.is-loading::-webkit-scrollbar-thumb {
   transform: translateY(0px);
 }
 
-/* Velvet vertical curtain folds — real visible GPU swaying & breathing ripple */
+/* Velvet vertical curtain folds — gentle zero-lag GPU sway, zero edge seam */
 .hero-curtain-layer {
   background-image: url("/images/curtain-vertical.png");
   background-repeat: repeat-x;
@@ -89,7 +89,7 @@ html.is-loading::-webkit-scrollbar-thumb {
   mix-blend-mode: overlay;
   opacity: 1;
   filter: contrast(1.68);
-  animation: curtainSwayA 9.5s ease-in-out infinite;
+  animation: curtainSwayA 14s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -99,9 +99,7 @@ html.is-loading::-webkit-scrollbar-thumb {
   background-position: top center;
   background-size: 93.375px 100%;
   mix-blend-mode: multiply;
-  opacity: 0.72;
-  animation: curtainSwayB 11.5s ease-in-out infinite;
-  will-change: transform;
+  opacity: 0.68;
 }
 
 /* Subtle 80px grid for lower sections (Journey, etc.) */
@@ -223,36 +221,26 @@ html.is-loading::-webkit-scrollbar-thumb {
   }
 }
 
-/* Real visible GPU swaying folds on the Hero velvet curtain */
+/* Gentle horizontal sway on the Hero curtain folds (zero scaleX shrinkage -> zero edge gap!) */
 @keyframes curtainSwayA {
   0%,
   100% {
-    transform: translate3d(-26px, 0, 0) scaleX(1.02);
+    transform: translate3d(-24px, 0, 0);
   }
   50% {
-    transform: translate3d(34px, 0, 0) scaleX(1.08);
+    transform: translate3d(24px, 0, 0);
   }
 }
 
-@keyframes curtainSwayB {
-  0%,
-  100% {
-    transform: translate3d(30px, 0, 0) scaleX(1.05);
-  }
-  50% {
-    transform: translate3d(-32px, 0, 0) scaleX(0.98);
-  }
-}
-
-/* Bold corner-to-corner drifting Hero purple aura glows (GPU-only) */
+/* Smooth corner-to-corner drifting Hero purple aura glows (GPU-only) */
 @keyframes heroGlowDriftLeft {
   0%,
   100% {
-    transform: translate3d(-12%, 8%, 0) scale(1);
+    transform: translate3d(-6%, 4%, 0) scale(1);
     opacity: 0.92;
   }
   50% {
-    transform: translate3d(22%, -14%, 0) scale(1.22);
+    transform: translate3d(8%, -6%, 0) scale(1.1);
     opacity: 1;
   }
 }
@@ -260,77 +248,54 @@ html.is-loading::-webkit-scrollbar-thumb {
 @keyframes heroGlowDriftRight {
   0%,
   100% {
-    transform: translate3d(10%, -8%, 0) scale(1);
+    transform: translate3d(5%, -4%, 0) scale(1);
     opacity: 0.92;
   }
   50% {
-    transform: translate3d(-24%, 18%, 0) scale(1.24);
+    transform: translate3d(-9%, 8%, 0) scale(1.1);
     opacity: 1;
   }
 }
 
-/* Dramatic sweeping side-to-side shadow & light wave across Hero curtain */
-@keyframes heroCurtainWave {
-  0% {
-    transform: translate3d(-85%, 0, 0);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translate3d(85%, 0, 0);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate3d(-85%, 0, 0);
-    opacity: 0.25;
-  }
-}
-
-/* Crisp expanding water-drop ripple ring for Hero corners */
+/* Slow, wide, softly dissolving water-drop ripple for Hero corners */
 @keyframes waterRippleDrop {
   0% {
-    transform: translate3d(-50%, -50%, 0) scale(0.08);
+    transform: translate3d(-50%, -50%, 0) scale(0.18);
     opacity: 0;
   }
-  10% {
-    opacity: 1;
+  16% {
+    opacity: 0.78;
   }
-  55% {
-    opacity: 0.72;
+  58% {
+    opacity: 0.36;
   }
   100% {
-    transform: translate3d(-50%, -50%, 0) scale(1.45);
+    transform: translate3d(-50%, -50%, 0) scale(1.68);
     opacity: 0;
   }
 }
 
 .animate-hero-glow-left {
-  animation: heroGlowDriftLeft 9.5s ease-in-out infinite;
+  animation: heroGlowDriftLeft 12s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .animate-hero-glow-right {
-  animation: heroGlowDriftRight 11.5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-hero-curtain-wave {
-  animation: heroCurtainWave 10s ease-in-out infinite;
+  animation: heroGlowDriftRight 14s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .animate-hero-ripple {
-  animation: waterRippleDrop 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: waterRippleDrop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-curtain-layer,
-  .hero-curtain-depth,
   .animate-star-pulse,
   .animate-tiles-glow,
   .animate-hero-glow-left,
   .animate-hero-glow-right,
-  .animate-hero-curtain-wave,
   .animate-hero-ripple {
     animation: none;
   }

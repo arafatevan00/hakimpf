@@ -48,50 +48,36 @@ export function Hero() {
         }}
       />
 
-      {/* 2. Real swaying vertical velvet curtain folds (oversized -inset-x-[120px] so edges never clip!) */}
+      {/* 2. Zero-lag silky vertical curtain folds (wide -inset-x-[240px] -> zero black edge gap on right/left!) */}
       <div
         aria-hidden="true"
-        className="hero-curtain-layer pointer-events-none absolute -inset-x-[120px] inset-y-0"
+        className="hero-curtain-layer pointer-events-none absolute -inset-x-[240px] inset-y-0"
       />
       <div
         aria-hidden="true"
-        className="hero-curtain-depth pointer-events-none absolute -inset-x-[120px] inset-y-0"
+        className="hero-curtain-depth pointer-events-none absolute -inset-x-[240px] inset-y-0"
       />
 
-      {/* Side-to-side sweeping luminous silk wave + shadow traveling across the curtain */}
+      {/* Slow, soft dissolving corner water-drop ripples (no hard ring border, no heavy blend lag!) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        {/* Top-right gentle expanding ripple */}
         <div
-          className="h-full w-full animate-hero-curtain-wave"
+          className="animate-hero-ripple absolute left-[84%] top-[24%] h-[1080px] w-[1080px] rounded-full"
           style={{
             background:
-              "linear-gradient(102deg, transparent 18%, rgba(124, 34, 240, 0.22) 38%, rgba(214, 174, 255, 0.42) 50%, rgba(124, 34, 240, 0.20) 62%, transparent 82%)",
+              "radial-gradient(circle, transparent 22%, rgba(164, 92, 255, 0.08) 40%, rgba(210, 174, 255, 0.24) 52%, rgba(124, 34, 240, 0.09) 66%, transparent 82%)",
           }}
         />
-      </div>
-
-      {/* Alternating corner water-drop ripple rings radiating across the Hero */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-screen"
-      >
-        {/* Top-right corner ripple drop */}
+        {/* Bottom-left gentle expanding ripple (staggered 5.5s) */}
         <div
-          className="animate-hero-ripple absolute left-[84%] top-[24%] h-[780px] w-[780px] rounded-full"
+          className="animate-hero-ripple absolute left-[14%] top-[76%] h-[1020px] w-[1020px] rounded-full"
           style={{
+            animationDelay: "5.5s",
             background:
-              "radial-gradient(circle, transparent 36%, rgba(164, 92, 255, 0.14) 48%, rgba(226, 198, 255, 0.52) 52%, rgba(132, 42, 248, 0.22) 58%, transparent 68%)",
-          }}
-        />
-        {/* Bottom-left corner ripple drop (staggered) */}
-        <div
-          className="animate-hero-ripple absolute left-[12%] top-[74%] h-[740px] w-[740px] rounded-full"
-          style={{
-            animationDelay: "2.9s",
-            background:
-              "radial-gradient(circle, transparent 36%, rgba(164, 92, 255, 0.14) 48%, rgba(220, 186, 255, 0.48) 52%, rgba(124, 34, 240, 0.20) 58%, transparent 68%)",
+              "radial-gradient(circle, transparent 22%, rgba(164, 92, 255, 0.08) 40%, rgba(206, 168, 255, 0.22) 52%, rgba(124, 34, 240, 0.08) 66%, transparent 82%)",
           }}
         />
       </div>
