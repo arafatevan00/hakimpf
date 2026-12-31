@@ -1,7 +1,9 @@
-import React from "react";
-import Link from "next/link";
+"use client";
+
+import React, { useState } from "react";
 import { ArrowUpRightIcon, CheckIcon, SparkleIcon } from "./Icons";
 import { GridCrossStar } from "./GridCrossStar";
+import { OrderModal, type SelectedPlan } from "./OrderModal";
 
 const plans = [
   {
@@ -17,7 +19,7 @@ const plans = [
       "Key screen redesign preview",
       "Delivered in 48–72 hours",
     ],
-    cta: "Get UX Audit",
+    cta: "Get Started",
     highlighted: false,
   },
   {
@@ -34,7 +36,7 @@ const plans = [
       "Developer-ready handoff",
       "2–4 week turnaround",
     ],
-    cta: "Book a Free Call",
+    cta: "Confirm Your Order",
     highlighted: true,
   },
   {
@@ -50,12 +52,14 @@ const plans = [
       "Priority 48h delivery cycles",
       "Pause or cancel anytime",
     ],
-    cta: "Start Retainer",
+    cta: "Choose Package",
     highlighted: false,
   },
 ];
 
 export function Pricing() {
+  const [selectedPlan, setSelectedPlan] = useState<SelectedPlan | null>(null);
+
   return (
     <section
       id="pricing"
@@ -138,9 +142,16 @@ export function Pricing() {
               </ul>
 
               <div className="mt-8">
-                <Link
-                  href="#contact"
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[14.5px] font-semibold transition-all duration-200 ${
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedPlan({
+                      name: plan.name,
+                      price: plan.price,
+                      cadence: plan.cadence,
+                    })
+                  }
+                  className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[14.5px] font-semibold transition-all duration-200 ${
                     plan.highlighted
                       ? "btn-purple-glow border border-purple-300/40 text-white"
                       : "border border-white/20 bg-white/[0.05] text-white hover:border-purple-400/50 hover:bg-purple-500/15"
@@ -148,12 +159,18 @@ export function Pricing() {
                 >
                   <span>{plan.cta}</span>
                   <ArrowUpRightIcon className="h-4 w-4" />
-                </Link>
+                </button>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      <OrderModal
+        open={selectedPlan !== null}
+        plan={selectedPlan}
+        onClose={() => setSelectedPlan(null)}
+      />
     </section>
   );
 }
