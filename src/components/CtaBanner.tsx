@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { BookingTrigger } from "./BookingModal";
 
 export function CtaBanner() {
   return (
@@ -53,12 +53,9 @@ export function CtaBanner() {
               planning.
             </p>
 
-            {/* Exact Figma View Full Project Button (6281:7895) */}
+            {/* Book a Strategy Call Button opening Cal.com BookingModal */}
             <div className="mt-9">
-              <Link
-                href="#contact"
-                className="figma-btn-primary relative inline-flex h-[52px] w-[201px] items-center justify-between overflow-hidden pl-[17px] pr-[8px] font-inter text-[16px] font-medium tracking-[-0.4px] text-white"
-              >
+              <BookingTrigger className="figma-btn-primary relative inline-flex h-[52px] min-w-[201px] cursor-pointer items-center justify-between gap-4 overflow-hidden pl-[18px] pr-[8px] font-inter text-[16px] font-medium tracking-[-0.4px] text-white">
                 <img
                   src="/images/btn-gradient.svg"
                   alt=""
@@ -66,7 +63,7 @@ export function CtaBanner() {
                   className="pointer-events-none absolute -bottom-[51px] left-1/2 h-[64px] w-[175px] max-w-none -translate-x-1/2"
                 />
                 <span className="relative z-10 whitespace-nowrap leading-[24px]">
-                  View Full Project
+                  Book a Strategy Call
                 </span>
                 <span className="relative z-10 inline-flex h-[35.3px] w-[35.3px] shrink-0 items-center justify-center rounded-[10px] bg-black/30">
                   <img
@@ -76,7 +73,7 @@ export function CtaBanner() {
                     className="h-[22px] w-[22px] -rotate-45"
                   />
                 </span>
-              </Link>
+              </BookingTrigger>
             </div>
           </div>
 

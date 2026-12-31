@@ -36,8 +36,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "End-to-end SaaS and mobile product experiences built from research, clean user flows, and scalable component libraries.",
     tags: ["UX Strategy", "User Flows", "SaaS UI", "Prototyping", "Design Systems"],
-    previewImage: "/images/services/product-design.webp",
-    previewAlt: "MyHome real estate analytics dashboard preview",
+    previewImage: "/images/showcase/work-4.png",
+    previewAlt: "Product design mobile app showcase preview",
   },
   {
     id: "web-app",
@@ -54,8 +54,8 @@ const serviceItems: ServiceItem[] = [
     description:
       "Actionable heuristic teardown identifying friction points, usability gaps, and high-impact conversion opportunities.",
     tags: ["Heuristic Review", "CRO", "Wireframe Fixes", "Loom Review"],
-    previewImage: "/images/showcase/work-4.png",
-    previewAlt: "UX audit fintech app review preview",
+    previewImage: "/images/services/product-design.webp",
+    previewAlt: "UX audit dashboard and analytics review preview",
   },
   {
     id: "ai-mvp",
