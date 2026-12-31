@@ -66,11 +66,13 @@ export function Blog() {
       id="blog"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
+      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="0.6s"
         delayB="3.1s"
-        className="absolute -left-[120px] top-[28px] h-[660px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[760px]"
+        className="absolute -left-[120px] top-[28px] h-[660px] sm:-left-[60px] lg:-left-[10px] lg:h-[760px]"
+        imgClassName="opacity-90 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 76% 72% at 34% 52%, black 34%, transparent 86%)",
@@ -79,11 +81,13 @@ export function Blog() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Bottom-right mirrored grid with glowing '+' stars */}
+      {/* Exact Figma Tiles Background — Bottom-right mirrored grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="2.0s"
         delayB="4.4s"
-        className="absolute -right-[100px] bottom-[-40px] h-[660px] -scale-x-100 opacity-95 mix-blend-lighten sm:-right-[40px] lg:right-[0%] lg:h-[760px]"
+        className="absolute -right-[100px] bottom-[-40px] h-[660px] -scale-x-100 sm:-right-[40px] lg:right-[0%] lg:h-[760px]"
+        imgClassName="opacity-95 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 44% 56%, black 46%, transparent 92%)",
@@ -108,19 +112,12 @@ export function Blog() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[140px] bg-gradient-to-b from-[#0b0018] via-[#0b0018]/65 to-transparent"
       />
 
-      {/* Staggered sequential glowing '+' stars */}
+      {/* Staggered sequential glowing '+' star (upper-left accent, well clear of baked grid stars) */}
       <GridCrossStar
         size="md"
         delay="0.8s"
         duration="6.8s"
         className="left-[5%] top-[24%] hidden lg:block"
-      />
-      <GridCrossStar
-        size="sm"
-        delay="3.2s"
-        duration="7.2s"
-        variant="white"
-        className="right-[6%] bottom-[16%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1360px]">
