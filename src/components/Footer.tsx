@@ -30,11 +30,13 @@ export function Footer() {
         className="right-[8%] top-[16%] hidden lg:block"
       />
 
-      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
+      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="0.4s"
         delayB="2.9s"
-        className="absolute -left-[120px] top-[0px] h-[520px] opacity-85 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[620px]"
+        className="absolute -left-[120px] top-[0px] h-[520px] sm:-left-[60px] lg:-left-[20px] lg:h-[620px]"
+        imgClassName="opacity-85 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 76% 70% at 32% 46%, black 34%, transparent 88%)",
@@ -43,11 +45,13 @@ export function Footer() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Upper-right subtle dark grid */}
+      {/* Exact Figma Tiles Background — Upper-right subtle dark grid with locked glowing stars */}
       <TilesBg
+        showStars
         delayA="1.8s"
         delayB="4.2s"
-        className="absolute -right-[120px] -top-[40px] h-[520px] -scale-x-100 opacity-55 mix-blend-lighten lg:h-[600px]"
+        className="absolute -right-[120px] -top-[40px] h-[520px] -scale-x-100 lg:h-[600px]"
+        imgClassName="opacity-55 mix-blend-lighten"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 72% 68% at 44% 48%, black 30%, transparent 86%)",
