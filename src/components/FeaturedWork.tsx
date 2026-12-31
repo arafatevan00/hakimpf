@@ -20,7 +20,7 @@ interface ProjectCard {
 const projects: ProjectCard[] = [
   {
     id: "fitness-app",
-    title: "Restaurant Mobile App | Seamless Food Ordering Experience",
+    title: "Fitness Health Mobile App | Seamless Workout Experience",
     description:
       "The design focuses on clear navigation, accessible information, easy service discovery, and a seamless user journey from onboarding to daily tracking. Created a clean, high-contrast mobile experience that keeps users engaged and motivated.",
     image: "/images/work/p1a.png",
