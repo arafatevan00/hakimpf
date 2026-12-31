@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { BookingTrigger } from "./BookingModal";
 
 export function Hero() {
   return (
@@ -90,10 +90,7 @@ export function Hero() {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-9 lg:gap-[18px]">
-            <Link
-              href="#contact"
-              className="figma-btn-primary relative inline-flex h-[50px] w-[192px] items-center justify-between overflow-hidden pl-[16px] pr-[7px] font-inter text-[15px] font-medium tracking-[-0.4px] text-white lg:h-[52px] lg:w-[197px] lg:text-[16px]"
-            >
+            <BookingTrigger className="figma-btn-primary relative inline-flex h-[50px] w-[192px] cursor-pointer items-center justify-between overflow-hidden pl-[16px] pr-[7px] font-inter text-[15px] font-medium tracking-[-0.4px] text-white lg:h-[52px] lg:w-[197px] lg:text-[16px]">
               <img
                 src="/images/btn-gradient.svg"
                 alt=""
@@ -111,10 +108,12 @@ export function Hero() {
                   className="h-[20px] w-[20px] -rotate-45 lg:h-[22px] lg:w-[22px]"
                 />
               </span>
-            </Link>
+            </BookingTrigger>
 
-            <Link
-              href="#work"
+            <a
+              href="https://www.behance.net/mdabdulhakim20"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-[50px] w-[192px] items-center justify-between rounded-[15px] border border-white bg-transparent pl-[22px] pr-[7px] text-[15px] font-medium tracking-[-0.02em] text-white transition-colors hover:bg-white/10 lg:h-[52px] lg:w-[198px] lg:pl-[24px] lg:pr-[8px] lg:text-[16px]"
             >
               <span className="whitespace-nowrap leading-[24px]">
@@ -128,7 +127,7 @@ export function Hero() {
                   className="h-[20px] w-[20px] -rotate-45 lg:h-[22px] lg:w-[22px]"
                 />
               </span>
-            </Link>
+            </a>
           </div>
         </div>
 

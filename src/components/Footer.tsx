@@ -60,13 +60,13 @@ export function Footer() {
         }}
       />
 
-      {/* Cohesive purple/violet ambient glows (orange completely replaced with royal violet theme!) */}
+      {/* Exact Figma Footer ambient glows: royal violet left/center (#6c0ea2 / #8d16d0) + warm orange right (#d54a09 / #fe5a00) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 52% 62% at 6% 86%, rgba(138, 36, 255, 0.96) 0%, rgba(98, 18, 218, 0.56) 38%, transparent 74%), radial-gradient(ellipse 58% 48% at 48% 92%, rgba(128, 30, 245, 0.72) 0%, rgba(76, 12, 178, 0.34) 48%, transparent 78%), radial-gradient(ellipse 52% 62% at 94% 82%, rgba(126, 30, 242, 0.86) 0%, rgba(82, 16, 192, 0.46) 40%, transparent 74%), radial-gradient(ellipse 34% 38% at 14% 26%, rgba(108, 28, 214, 0.28) 0%, transparent 74%)",
+            "radial-gradient(ellipse 52% 66% at 6% 88%, #6c0ea2 0%, rgba(61, 1, 97, 0.72) 42%, transparent 76%), radial-gradient(ellipse 58% 50% at 44% 92%, #8d16d0 0%, rgba(108, 14, 162, 0.42) 48%, transparent 78%), radial-gradient(ellipse 50% 62% at 94% 72%, #d54a09 0%, rgba(254, 90, 0, 0.55) 28%, rgba(81, 28, 22, 0.52) 56%, transparent 80%), radial-gradient(ellipse 36% 40% at 14% 24%, rgba(46, 17, 71, 0.65) 0%, transparent 74%)",
         }}
       />
 
@@ -232,26 +232,26 @@ export function Footer() {
       {/* Giant Wordmark (6273:6999 — Ubuntu Bold 236px) + exact hard-cut Glass Wave (6273:7171) */}
       <div className="relative z-10 mt-9 w-full select-none overflow-hidden pb-[42px] sm:mt-14 sm:pb-[88px] lg:mt-[56px] lg:pb-[106px]">
         <div className="relative flex w-full justify-center px-3 sm:px-6">
-          {/* Single crisp wordmark box using Figma exact line-height (1.15 ≈ 271px at 236px) with atmospheric lavender-to-white gradient */}
+          {/* Single crisp wordmark box using exact Figma violet -> lavender -> bright white gradient */}
           <p
             className="bg-clip-text whitespace-nowrap text-center font-bold leading-[1.15] tracking-[-0.055em] text-transparent"
             style={{
               fontFamily: "var(--font-ubuntu)",
               fontSize: "clamp(42px, 14.5vw, 236px)",
               backgroundImage:
-                "linear-gradient(96deg, #e7d4ff 0%, #c89bff 22%, #e6d2ff 38%, #c596ff 54%, #ecdeff 72%, #ffffff 90%, #f5ecff 100%)",
+                "linear-gradient(96deg, #e7d4ff 0%, #c488f2 16%, #b25de6 32%, #d190f6 52%, #efe4ff 74%, #f2edff 88%, #ffffff 100%)",
             }}
           >
             Abdul Hakim
           </p>
 
-          {/* Subtle Figma-style purple light wash draped over left/center letters (matches Ellipse 4339–4341 depth) */}
+          {/* Exact Figma rich violet depth wash over left/center letters (matching Ellipse 4339–4341) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 30% 70% at 24% 62%, rgba(124, 34, 240, 0.28) 0%, transparent 72%), radial-gradient(ellipse 26% 65% at 54% 68%, rgba(108, 22, 224, 0.24) 0%, transparent 70%)",
+                "radial-gradient(ellipse 30% 72% at 22% 62%, rgba(114, 6, 178, 0.46) 0%, transparent 72%), radial-gradient(ellipse 28% 68% at 50% 66%, rgba(122, 12, 187, 0.34) 0%, transparent 70%), radial-gradient(ellipse 24% 64% at 88% 72%, rgba(213, 74, 9, 0.22) 0%, transparent 70%)",
             }}
           />
 
