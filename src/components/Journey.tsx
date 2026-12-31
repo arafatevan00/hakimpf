@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 export function Journey() {
   return (
@@ -8,12 +9,11 @@ export function Journey() {
       id="about"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Left-Top behind portrait corner (zero hard edge!) */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[80px] -top-[40px] h-[720px] w-auto max-w-none select-none opacity-90 mix-blend-lighten sm:-left-[30px]"
+      {/* Exact Figma Tiles Background — Left-Top behind portrait corner with pulsing '+' marks */}
+      <TilesBg
+        delayA="0.5s"
+        delayB="3.0s"
+        className="absolute -left-[80px] -top-[40px] h-[720px] opacity-90 mix-blend-lighten sm:-left-[30px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
@@ -22,12 +22,11 @@ export function Journey() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Right-Bottom shifted inward to sit right beside Software. gap & Experiences. */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-[2%] h-[660px] w-auto max-w-none -scale-x-100 select-none opacity-100 mix-blend-lighten lg:right-[6%]"
+      {/* Exact Figma Tiles Background — Right-Bottom shifted inward with pulsing '+' marks */}
+      <TilesBg
+        delayA="2.1s"
+        delayB="4.7s"
+        className="absolute bottom-0 right-[2%] h-[660px] -scale-x-100 opacity-100 mix-blend-lighten lg:right-[6%]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 92% 92% at 44% 52%, black 52%, transparent 96%)",

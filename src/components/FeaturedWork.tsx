@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { SparkleIcon } from "./Icons";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 interface ProjectCard {
   id: string;
@@ -91,12 +92,11 @@ export function FeaturedWork() {
       className="relative bg-[#0b0018] pb-24 pt-16 sm:pb-32 sm:pt-20 lg:pb-36 lg:pt-24"
       style={{ overflowX: "clip" }}
     >
-      {/* Balanced Figma Tiles Background with soft edge masks (ZERO visible edge/border!) */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[80px] top-[0px] h-[660px] w-auto max-w-none select-none opacity-85 mix-blend-lighten sm:-left-[40px]"
+      {/* Balanced Figma Tiles Background with soft edge masks + pulsing '+' marks */}
+      <TilesBg
+        delayA="0.8s"
+        delayB="3.4s"
+        className="absolute -left-[80px] top-[0px] h-[660px] opacity-85 mix-blend-lighten sm:-left-[40px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",
@@ -104,11 +104,10 @@ export function FeaturedWork() {
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",
         }}
       />
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[80px] top-[30px] h-[660px] w-auto max-w-none -scale-x-100 select-none opacity-85 mix-blend-lighten sm:-right-[40px]"
+      <TilesBg
+        delayA="2.2s"
+        delayB="4.6s"
+        className="absolute -right-[80px] top-[30px] h-[660px] -scale-x-100 opacity-85 mix-blend-lighten sm:-right-[40px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",

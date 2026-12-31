@@ -1,6 +1,7 @@
 import React from "react";
 import { BookingTrigger } from "./BookingModal";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 const RIB_STRIPS = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -30,11 +31,10 @@ export function Footer() {
       />
 
       {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[120px] top-[0px] h-[520px] w-auto max-w-none select-none opacity-85 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[620px]"
+      <TilesBg
+        delayA="0.4s"
+        delayB="2.9s"
+        className="absolute -left-[120px] top-[0px] h-[520px] opacity-85 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[620px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 76% 70% at 32% 46%, black 34%, transparent 88%)",
@@ -44,11 +44,10 @@ export function Footer() {
       />
 
       {/* Exact Figma Tiles Background — Upper-right subtle dark grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[120px] -top-[40px] h-[520px] w-auto max-w-none -scale-x-100 select-none opacity-55 mix-blend-lighten lg:h-[600px]"
+      <TilesBg
+        delayA="1.8s"
+        delayB="4.2s"
+        className="absolute -right-[120px] -top-[40px] h-[520px] -scale-x-100 opacity-55 mix-blend-lighten lg:h-[600px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 72% 68% at 44% 48%, black 30%, transparent 86%)",

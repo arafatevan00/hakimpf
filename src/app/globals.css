@@ -157,27 +157,38 @@ html.is-loading::-webkit-scrollbar-thumb {
   animation-play-state: paused;
 }
 
-/* Smooth GPU-only sequential cross-star twinkle (zero lag, zero repaint) */
+/* Smooth GPU-only sequential cross-star glow (bright ↔ dim, never disappears!) */
 @keyframes starPulse {
   0%,
-  12% {
-    opacity: 0.08;
-    transform: translate(-50%, -50%) scale(0.88);
+  100% {
+    opacity: 0.38;
+    transform: translate(-50%, -50%) scale(0.95);
   }
-  32% {
-    opacity: 0.92;
+  50% {
+    opacity: 1;
     transform: translate(-50%, -50%) scale(1.06);
   }
-  52%,
+}
+
+/* Soft breathing glow specifically for baked '+' marks inside tiles-bg.png */
+@keyframes tilesStarGlow {
+  0%,
   100% {
-    opacity: 0.08;
-    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.92;
   }
 }
 
 .animate-star-pulse {
-  animation: starPulse 6.4s ease-in-out infinite;
+  animation: starPulse 5.4s ease-in-out infinite;
   will-change: opacity, transform;
+}
+
+.animate-tiles-glow {
+  animation: tilesStarGlow 4.8s ease-in-out infinite;
+  will-change: opacity;
 }
 
 @keyframes fadeIn {

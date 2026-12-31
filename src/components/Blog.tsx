@@ -1,5 +1,6 @@
 import React from "react";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 interface BlogPost {
   id: string;
@@ -66,11 +67,10 @@ export function Blog() {
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
       {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[120px] top-[28px] h-[660px] w-auto max-w-none select-none opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[760px]"
+      <TilesBg
+        delayA="0.6s"
+        delayB="3.1s"
+        className="absolute -left-[120px] top-[28px] h-[660px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[760px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 76% 72% at 34% 52%, black 34%, transparent 86%)",
@@ -80,11 +80,10 @@ export function Blog() {
       />
 
       {/* Exact Figma Tiles Background — Bottom-right mirrored grid with glowing '+' stars */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[100px] bottom-[-40px] h-[660px] w-auto max-w-none -scale-x-100 select-none opacity-95 mix-blend-lighten sm:-right-[40px] lg:right-[0%] lg:h-[760px]"
+      <TilesBg
+        delayA="2.0s"
+        delayB="4.4s"
+        className="absolute -right-[100px] bottom-[-40px] h-[660px] -scale-x-100 opacity-95 mix-blend-lighten sm:-right-[40px] lg:right-[0%] lg:h-[760px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 44% 56%, black 46%, transparent 92%)",

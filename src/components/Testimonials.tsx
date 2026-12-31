@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 type Testimonial = {
   quote: string;
@@ -80,11 +81,10 @@ export function Testimonials() {
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
       {/* Exact Figma Tiles Background — Left grid behind photo & heading */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[120px] top-[6%] h-[680px] w-auto max-w-none select-none opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[780px]"
+      <TilesBg
+        delayA="0.2s"
+        delayB="2.7s"
+        className="absolute -left-[120px] top-[6%] h-[680px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[10px] lg:h-[780px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 36% 48%, black 42%, transparent 90%)",
@@ -94,11 +94,10 @@ export function Testimonials() {
       />
 
       {/* Exact Figma Tiles Background — Right mirrored grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[140px] top-[12%] h-[660px] w-auto max-w-none -scale-x-100 select-none opacity-90 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[760px]"
+      <TilesBg
+        delayA="1.5s"
+        delayB="4.0s"
+        className="absolute -right-[140px] top-[12%] h-[660px] -scale-x-100 opacity-90 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[760px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 44% 50%, black 44%, transparent 92%)",

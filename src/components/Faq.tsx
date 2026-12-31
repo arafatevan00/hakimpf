@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 const faqs = [
   {
@@ -54,12 +55,11 @@ export function Faq() {
       id="faq"
       className="relative overflow-hidden bg-[#0b0018] py-20 sm:py-24 lg:py-28"
     >
-      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[120px] -top-[40px] h-[680px] w-auto max-w-none select-none opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
+      {/* Exact Figma Tiles Background — Upper-left illuminated purple grid with pulsing '+' marks */}
+      <TilesBg
+        delayA="0s"
+        delayB="2.8s"
+        className="absolute -left-[120px] -top-[40px] h-[680px] opacity-90 mix-blend-lighten sm:-left-[60px] lg:-left-[20px] lg:h-[780px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 34% 44%, black 42%, transparent 90%)",
@@ -68,12 +68,11 @@ export function Faq() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Upper-right mirrored grid */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[140px] -top-[20px] h-[680px] w-auto max-w-none -scale-x-100 select-none opacity-95 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[780px]"
+      {/* Exact Figma Tiles Background — Upper-right mirrored grid with pulsing '+' marks */}
+      <TilesBg
+        delayA="1.6s"
+        delayB="4.1s"
+        className="absolute -right-[140px] -top-[20px] h-[680px] -scale-x-100 opacity-95 mix-blend-lighten sm:-right-[80px] lg:-right-[20px] lg:h-[780px]"
         style={{
           WebkitMaskImage:
             "radial-gradient(ellipse 84% 84% at 40% 44%, black 44%, transparent 92%)",

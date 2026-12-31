@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SparkleIcon } from "./Icons";
 import { GridCrossStar } from "./GridCrossStar";
+import { TilesBg } from "./TilesBg";
 
 interface ServiceItem {
   id: string;
@@ -115,19 +116,17 @@ export function Services() {
       id="service"
       className="relative overflow-hidden bg-[#0b0018] pb-20 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
     >
-      {/* EXACT Figma Tiles Background PNG — Left Side (crisp boxes + locked intersection cross-stars!) */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-[60px] top-[-60px] h-[780px] w-auto max-w-none select-none opacity-95 mix-blend-lighten sm:left-[-20px]"
+      {/* EXACT Figma Tiles Background PNG — Left Side (crisp boxes + pulsing intersection cross-stars!) */}
+      <TilesBg
+        delayA="0.4s"
+        delayB="2.9s"
+        className="absolute -left-[60px] top-[-60px] h-[780px] opacity-95 mix-blend-lighten sm:left-[-20px]"
       />
       {/* EXACT Figma Tiles Background PNG — Right Side (mirrored cleanly!) */}
-      <img
-        src="/images/services/tiles-bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-[60px] top-[-40px] h-[780px] w-auto max-w-none -scale-x-100 select-none opacity-95 mix-blend-lighten sm:right-[-20px]"
+      <TilesBg
+        delayA="1.8s"
+        delayB="4.2s"
+        className="absolute -right-[60px] top-[-40px] h-[780px] -scale-x-100 opacity-95 mix-blend-lighten sm:right-[-20px]"
       />
       {/* Subtle lower-left & lower-right seamless fades matching #0b0018 */}
       <div
