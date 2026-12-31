@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 const showcaseItems = [
   {
@@ -49,22 +49,103 @@ const showcaseItems = [
   },
 ];
 
+// Duplicate once so modulo wrap-around always fills 100% of the viewport with zero gap
+const trackItems = [...showcaseItems, ...showcaseItems];
+const AUTO_SPEED_PX_PER_SEC = 44;
+
 export function ShowcaseCarousel() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const currentRef = useRef(0);
+  const targetRef = useRef(0);
+  const setWidthRef = useRef(0);
+  const stepWidthRef = useRef(286);
+  const hoveredRef = useRef(false);
+  const resumeAtRef = useRef(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const measure = () => {
+      const firstItem = track.children[0] as HTMLElement | undefined;
+      const firstDuplicate = track.children[showcaseItems.length] as
+        | HTMLElement
+        | undefined;
+      const secondItem = track.children[1] as HTMLElement | undefined;
+      const base = firstItem ? firstItem.offsetLeft : 0;
+      if (firstDuplicate) {
+        setWidthRef.current = firstDuplicate.offsetLeft - base;
+      }
+      if (secondItem) {
+        stepWidthRef.current = secondItem.offsetLeft - base;
+      }
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const setWidth = setWidthRef.current;
+      if (setWidth > 0) {
+        // Advance smoothly when not hovered, not recently stepped, and motion allowed
+        if (
+          !reducedMotion &&
+          !hoveredRef.current &&
+          now >= resumeAtRef.current
+        ) {
+          targetRef.current += AUTO_SPEED_PX_PER_SEC * dt;
+        }
+
+        // Frame-rate independent smooth easing toward target offset
+        const diff = targetRef.current - currentRef.current;
+        if (Math.abs(diff) > 0.05) {
+          const ease = 1 - Math.exp(-8.5 * dt);
+          currentRef.current += diff * ease;
+        } else {
+          currentRef.current = targetRef.current;
+        }
+
+        // Keep unbounded counters small to prevent float precision loss on long sessions
+        if (currentRef.current > setWidth * 10 || currentRef.current < -setWidth * 10) {
+          const shift = Math.floor(currentRef.current / setWidth) * setWidth;
+          currentRef.current -= shift;
+          targetRef.current -= shift;
+        }
+
+        // True bi-directional modulo wrap: NEVER shows a blank gap on left or right
+        const wrapped = ((currentRef.current % setWidth) + setWidth) % setWidth;
+        track.style.transform = `translate3d(${-wrapped}px, 0, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, []);
 
   const handleStep = (direction: "prev" | "next") => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    setPaused(true);
-    el.scrollBy({
-      left: direction === "next" ? 360 : -360,
-      behavior: "smooth",
-    });
+    const delta =
+      direction === "next" ? stepWidthRef.current : -stepWidthRef.current;
+    targetRef.current += delta;
+    // Brief pause so the button step reads cleanly before auto-scroll resumes
+    resumeAtRef.current = performance.now() + 900;
   };
-
-  // Duplicate list for seamless infinite right-to-left loop
-  const trackItems = [...showcaseItems, ...showcaseItems];
 
   return (
     <section
@@ -88,7 +169,7 @@ export function ShowcaseCarousel() {
             type="button"
             onClick={() => handleStep("prev")}
             aria-label="Scroll showcase left"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white active:scale-95"
           >
             <svg
               viewBox="0 0 24 24"
@@ -106,7 +187,7 @@ export function ShowcaseCarousel() {
             type="button"
             onClick={() => handleStep("next")}
             aria-label="Scroll showcase right"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#120721]/90 text-white/85 transition-colors hover:border-purple-400/50 hover:bg-purple-500/20 hover:text-white active:scale-95"
           >
             <svg
               viewBox="0 0 24 24"
@@ -123,13 +204,16 @@ export function ShowcaseCarousel() {
         </div>
       </div>
 
-      {/* Container-aligned auto-scrolling strip matching Figma @abdulhakim & arrows */}
+      {/* Container-aligned infinite GPU marquee matching Figma @abdulhakim & arrows */}
       <div className="relative z-10 mx-auto mt-10 max-w-[1217px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">
         <div
-          ref={scrollerRef}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          className="showcase-marquee-wrapper relative overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onMouseEnter={() => {
+            hoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            hoveredRef.current = false;
+          }}
+          className="relative overflow-hidden"
           style={{
             WebkitMaskImage:
               "linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%)",
@@ -138,10 +222,8 @@ export function ShowcaseCarousel() {
           }}
         >
           <div
-            className="animate-showcase-marquee flex w-max gap-4 sm:gap-5"
-            style={{
-              animationPlayState: paused ? "paused" : "running",
-            }}
+            ref={trackRef}
+            className="relative flex w-max gap-4 will-change-transform sm:gap-5"
           >
             {trackItems.map((item, idx) => (
               <div
@@ -152,6 +234,7 @@ export function ShowcaseCarousel() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
+                  draggable={false}
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
               </div>

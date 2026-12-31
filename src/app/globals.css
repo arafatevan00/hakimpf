@@ -138,25 +138,6 @@ html.is-loading::-webkit-scrollbar-thumb {
   filter: brightness(1.06);
 }
 
-/* Smooth zero-lag GPU marquee for @abdulhakim showcase carousel */
-@keyframes showcaseMarquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-showcase-marquee {
-  animation: showcaseMarquee 66s linear infinite;
-  will-change: transform;
-}
-
-.showcase-marquee-wrapper:hover .animate-showcase-marquee {
-  animation-play-state: paused;
-}
-
 /* Smooth GPU-only sequential cross-star glow (bright ↔ dim, never disappears!) */
 @keyframes starPulse {
   0%,
