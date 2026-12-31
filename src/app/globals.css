@@ -18,6 +18,11 @@
   color-scheme: dark;
 }
 
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   background-color: #090014;
@@ -27,10 +32,15 @@ body {
   scrollbar-color: #6d1ef0 #090014;
 }
 
-/* Lock vertical scrollbar from millisecond 0 before React hydrates */
-html.is-loading,
-html.is-loading body {
-  overflow-y: hidden !important;
+/* Keep scrollbar 100% invisible during load while reserving its exact 8px slot (0px layout shift!) */
+html.is-loading {
+  scrollbar-color: transparent transparent;
+}
+
+html.is-loading::-webkit-scrollbar-track,
+html.is-loading::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 /* Custom sleek dark-violet scrollbar matching site palette */

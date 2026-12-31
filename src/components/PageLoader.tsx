@@ -9,13 +9,21 @@ export function PageLoader() {
     const html = document.documentElement;
     if (phase === "done") {
       html.classList.remove("is-loading");
-    } else {
-      html.classList.add("is-loading");
+      return;
     }
+
+    html.classList.add("is-loading");
+
+    // Block wheel/touch scroll during loader without removing scrollbar gutter (zero layout shift!)
+    const preventScroll = (e: Event) => {
+      e.preventDefault();
+    };
+    window.addEventListener("wheel", preventScroll, { passive: false });
+    window.addEventListener("touchmove", preventScroll, { passive: false });
+
     return () => {
-      if (phase === "done") {
-        html.classList.remove("is-loading");
-      }
+      window.removeEventListener("wheel", preventScroll);
+      window.removeEventListener("touchmove", preventScroll);
     };
   }, [phase]);
 
