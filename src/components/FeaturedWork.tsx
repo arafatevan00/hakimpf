@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { SparkleIcon } from "./Icons";
+import { GridCrossStar } from "./GridCrossStar";
 
 interface ProjectCard {
   id: string;
@@ -114,6 +115,19 @@ export function FeaturedWork() {
           maskImage:
             "radial-gradient(ellipse 80% 80% at 35% 50%, black 42%, transparent 90%)",
         }}
+      />
+      <GridCrossStar
+        size="md"
+        delay="1.1s"
+        duration="6.8s"
+        className="left-[5%] top-[6%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="3.8s"
+        duration="7.4s"
+        variant="white"
+        className="right-[6%] top-[9%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1220px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">

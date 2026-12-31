@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { GridCrossStar } from "./GridCrossStar";
 
 type Testimonial = {
   quote: string;
@@ -122,17 +123,26 @@ export function Testimonials() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[120px] bg-gradient-to-t from-[#0b0018] via-[#0b0018]/65 to-transparent"
       />
 
-      {/* Subtle glowing '+' cross-star right beside the subtitle ('Saying') */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[68%] top-[25%] hidden lg:block"
-      >
-        <div className="animate-star-pulse relative h-[54px] w-[54px]">
-          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-purple-200/80 to-transparent" />
-          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-purple-200/80 to-transparent" />
-          <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-200/80 blur-[3px]" />
-        </div>
-      </div>
+      {/* Staggered sequential glowing '+' stars */}
+      <GridCrossStar
+        size="sm"
+        delay="0.5s"
+        duration="6.6s"
+        variant="white"
+        className="left-[6%] top-[34%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="md"
+        delay="2.8s"
+        duration="7.0s"
+        className="left-[68%] top-[24%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="4.9s"
+        duration="7.4s"
+        className="right-[7%] bottom-[26%] hidden lg:block"
+      />
 
       <div className="relative z-10 mx-auto max-w-[1176px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1340px]">
         {/* Heading Block matching Figma 6273:6132 */}

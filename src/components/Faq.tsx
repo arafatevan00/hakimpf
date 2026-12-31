@@ -5,28 +5,44 @@ import { GridCrossStar } from "./GridCrossStar";
 
 const faqs = [
   {
-    q: "How long does a typical UI/UX design project take?",
-    a: "Most projects are completed within 5–10 business days, depending on the scope and complexity. Larger or custom requests may take a bit longer. A clear timeline is always shared before we get started.",
+    q: "How can I start a project with Creatibuz Studio?",
+    a: "Starting a project with us is simple. Just reach out through our contact form or email and share a brief about your needs. We’ll schedule a call to understand your goals, discuss the scope, and recommend the right approach tailored to your product or brand.",
   },
   {
-    q: "How quickly can we get started after booking a call?",
-    a: "Most engagements kick off within 2–3 business days after our discovery call and scope confirmation. Free UX Audits are delivered within 48–72 hours.",
+    q: "Why is Creatibuz Studio different?",
+    a: "The team at Creatibuz Studio prioritizes a perfect mix of creativity, client-focused strategy, and deep industry insights. We consistently deliver high-quality UI/UX design across branding, product design, and web design. Our collaborative process ensures designs align with your goals to help your brand grow and succeed. This is definitely a unique process that makes us different from others.",
   },
   {
-    q: "What deliverables do I receive at the end?",
-    a: "You receive well-organized Figma files with auto-layout, variables, design systems, interactive prototypes, responsive states, and clear documentation ready for developer handoff.",
+    q: "How long does a UI/UX project take?",
+    a: "Timelines for a UI/UX design project usually vary by scope. A basic MVP design takes 2 to 4 weeks, while a full product design service with usability testing typically runs 6 to 12 weeks.",
   },
   {
-    q: "Do you also handle frontend development?",
-    a: "Yes. Alongside UI/UX design, we deliver pixel-accurate Next.js, Framer, or Webflow builds optimized for speed, accessibility, SEO, and Vercel hosting.",
+    q: "Is Design Creatibuz Studio a start-up-friendly agency?",
+    a: "Yes, Creatibuz Studio is a start-up-friendly agency. We understand the unique challenges start-ups face and offer affordable and flexible design solutions that fit your budget and needs. Our team is committed to helping your start-up build a strong brand and user-friendly digital presence from the ground up.",
   },
   {
-    q: "How do revisions and communication work?",
-    a: "We share regular progress updates via Slack, WhatsApp, or email along with quick Loom walkthroughs. Revisions are included until the core product experience feels right.",
+    q: "What design tools do you use?",
+    a: "We use different industry-leading tools. For pixel-perfect UI/UX and web designs, we swear by Figma and FigJam. When it comes to crafting visually stunning branding and product designs, our go-to is the Adobe suite, which includes Photoshop and Illustrator. And for seamless project documentation? Notion's got our back. All are aimed at delivering top-quality results.",
   },
   {
-    q: "Can I book a free UX Audit before committing?",
-    a: "Absolutely. Click any Free UX Audit or Book a Free Call button to share your product link and receive actionable insights before starting a full project.",
+    q: "Do you provide UX audits or redesigns for existing products?",
+    a: "Yes, we offer detailed UX audits as well as full redesign services. Whether your product needs usability improvements or a visual refresh, we analyze existing flows, identify issues, and create strategic design solutions. We manage everything to boost the user experience and performance of your platform.",
+  },
+  {
+    q: "How much do UI/UX design services cost?",
+    a: "Cost depends on project scope, complexity, and deliverables. Our affordable UI/UX design services start from $1500 for packages like lean MVP design packages and full design system builds personalized to your budget.",
+  },
+  {
+    q: "What deliverables will I receive?",
+    a: "You receive wireframes, interactive prototypes, user flows, design tokens, a full component library, Figma source files, and a structured developer handoff package ready for immediate implementation.",
+  },
+  {
+    q: "Do you work with startups and early-stage products?",
+    a: "Yes, we love working with startups. Our MVP design and responsive UI/UX design services are built to help early-stage founders quickly validate ideas and confidently attract investors.",
+  },
+  {
+    q: "Do I need user testing in the UX design process?",
+    a: "Yes, usability testing removes guesswork entirely. It validates design decisions, uncovers hidden friction inside user flows, and directly improves conversion rate optimization before your product reaches real users.",
   },
 ];
 
@@ -52,7 +68,7 @@ export function Faq() {
         }}
       />
 
-      {/* Exact Figma Tiles Background — Upper-right mirrored grid with glowing '+' star near heading */}
+      {/* Exact Figma Tiles Background — Upper-right mirrored grid */}
       <img
         src="/images/services/tiles-bg.png"
         alt=""
@@ -66,7 +82,7 @@ export function Faq() {
         }}
       />
 
-      {/* Rich soft deep-violet ambient glows flanking the heading (matching Figma 6273:5922) */}
+      {/* Rich soft deep-violet ambient glows flanking the heading */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -76,11 +92,38 @@ export function Faq() {
         }}
       />
 
-      {/* Kept soft glowing '+' cross-star requested by user */}
+      {/* Staggered sequential glowing '+' stars (one lights up smoothly after another) */}
+      <GridCrossStar
+        size="md"
+        delay="0s"
+        duration="6.6s"
+        className="left-[5%] top-[28%] hidden lg:block"
+      />
       <GridCrossStar
         size="sm"
-        delay="1.1s"
-        className="left-[8%] bottom-[22%] hidden lg:block"
+        delay="2.1s"
+        duration="7.2s"
+        variant="white"
+        className="left-[8%] top-[54%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="lg"
+        delay="4.2s"
+        duration="6.8s"
+        className="right-[6%] top-[24%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="1.2s"
+        duration="7.6s"
+        className="right-[9%] bottom-[22%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="md"
+        delay="3.4s"
+        duration="6.4s"
+        variant="white"
+        className="left-[7%] bottom-[16%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1046px] px-4 sm:px-6 lg:px-0">
@@ -112,8 +155,8 @@ export function Faq() {
           </p>
         </div>
 
-        {/* Exact Figma Accordions (6273:5927–5932): max-w 1046px, top glow gradient, thin +/- */}
-        <div className="mt-14 space-y-[24px] lg:mt-[76px]">
+        {/* All 10 Live Creatibuz Studio FAQs */}
+        <div className="mt-14 space-y-[20px] lg:mt-[72px]">
           {faqs.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -129,7 +172,7 @@ export function Faq() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex min-h-[80px] w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex min-h-[80px] w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
                 >
                   <span
                     className={`font-medium tracking-[-0.015em] text-[#ebdcff] transition-all ${
@@ -151,7 +194,7 @@ export function Faq() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-0 text-[15px] font-normal leading-[25px] text-[#dec4ff]/90 sm:max-w-[780px] sm:text-[16px]">
+                  <div className="px-6 pb-6 pt-0 text-[15px] font-normal leading-[25px] text-[#dec4ff]/90 sm:max-w-[820px] sm:text-[16px]">
                     {item.a}
                   </div>
                 )}

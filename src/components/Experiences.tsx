@@ -1,5 +1,6 @@
 import React from "react";
 import { SparkleIcon } from "./Icons";
+import { GridCrossStar } from "./GridCrossStar";
 
 interface ExperienceCard {
   id: string;
@@ -89,6 +90,19 @@ export function Experiences() {
           maskImage:
             "radial-gradient(ellipse 80% 82% at 38% 48%, black 42%, transparent 90%)",
         }}
+      />
+      <GridCrossStar
+        size="md"
+        delay="1.4s"
+        duration="6.8s"
+        className="left-[7%] top-[26%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="4.2s"
+        duration="7.2s"
+        variant="white"
+        className="right-[8%] top-[32%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1140px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1320px]">

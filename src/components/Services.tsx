@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SparkleIcon } from "./Icons";
+import { GridCrossStar } from "./GridCrossStar";
 
 interface ServiceItem {
   id: string;
@@ -136,6 +137,19 @@ export function Services() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0b0018] to-transparent"
+      />
+      <GridCrossStar
+        size="md"
+        delay="0.6s"
+        duration="6.6s"
+        className="left-[5%] top-[22%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="3.1s"
+        duration="7.4s"
+        variant="white"
+        className="right-[6%] top-[34%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1217px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1380px]">

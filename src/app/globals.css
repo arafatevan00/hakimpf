@@ -157,21 +157,27 @@ html.is-loading::-webkit-scrollbar-thumb {
   animation-play-state: paused;
 }
 
-/* Subtle, gentle breathing cross-star grid-intersection glow */
+/* Smooth GPU-only sequential cross-star twinkle (zero lag, zero repaint) */
 @keyframes starPulse {
   0%,
-  100% {
-    opacity: 0.24;
-    transform: translate(-50%, -50%) scale(0.95);
+  12% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(0.88);
   }
-  50% {
-    opacity: 0.78;
-    transform: translate(-50%, -50%) scale(1.03);
+  32% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  52%,
+  100% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(0.88);
   }
 }
 
 .animate-star-pulse {
-  animation: starPulse 5.6s ease-in-out infinite;
+  animation: starPulse 6.4s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 @keyframes fadeIn {

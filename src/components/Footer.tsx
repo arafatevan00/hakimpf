@@ -1,5 +1,6 @@
 import React from "react";
 import { BookingTrigger } from "./BookingModal";
+import { GridCrossStar } from "./GridCrossStar";
 
 const RIB_STRIPS = [0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -13,6 +14,19 @@ export function Footer() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[120px] bg-gradient-to-b from-[#0b0018] via-[#0b0018]/60 to-transparent"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="1.8s"
+        duration="7.2s"
+        variant="white"
+        className="left-[7%] top-[20%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="md"
+        delay="4.4s"
+        duration="6.8s"
+        className="right-[8%] top-[16%] hidden lg:block"
       />
 
       {/* Exact Figma Tiles Background — Upper-left illuminated purple grid */}

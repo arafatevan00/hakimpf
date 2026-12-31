@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { GridCrossStar } from "./GridCrossStar";
 
 export function Journey() {
   return (
@@ -43,6 +44,19 @@ export function Journey() {
           background:
             "radial-gradient(ellipse 44% 56% at 84% 68%, rgba(108, 28, 214, 0.30) 0%, rgba(74, 16, 152, 0.14) 48%, transparent 78%)",
         }}
+      />
+      <GridCrossStar
+        size="sm"
+        delay="0.9s"
+        duration="6.8s"
+        variant="white"
+        className="left-[5%] top-[18%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="md"
+        delay="3.5s"
+        duration="7.0s"
+        className="right-[8%] bottom-[22%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1131px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1280px]">

@@ -1,4 +1,5 @@
 import React from "react";
+import { GridCrossStar } from "./GridCrossStar";
 
 interface BlogPost {
   id: string;
@@ -30,16 +31,17 @@ const FEATURED_POST: BlogPost = {
 
 const SIDE_POSTS: BlogPost[] = [
   {
-    id: "ai-design-system-scale-ai-product-design",
-    category: "AI Design System",
+    id: "ai-product-ui-ux-design-guide",
+    category: "AI Product Design",
     readingTime: "8 min read",
-    title: "AI Design System: How to Scale AI Product Design",
-    image: "/images/blog/blog-design-system.webp",
-    href: "https://creatibuzstudio.com/blogs/ai-design-system-scale-ai-product-design",
+    title:
+      "AI Product UI/UX Design: The Complete Guide to Building AI Products Users Trust",
+    image: "/images/blog/blog-ai-product-ux.webp",
+    href: "https://creatibuzstudio.com/blogs/ai-product-ui-ux-design-guide",
     author: {
-      name: "Md Golam Rabbi",
-      role: "Full Stack Developer",
-      avatar: "/images/blog/author-rabbi.webp",
+      name: "Md Abdul Hakim",
+      role: "Founder & CEO",
+      avatar: "/images/blog/author-hakim.webp",
     },
   },
   {
@@ -105,6 +107,21 @@ export function Blog() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[140px] bg-gradient-to-b from-[#0b0018] via-[#0b0018]/65 to-transparent"
+      />
+
+      {/* Staggered sequential glowing '+' stars */}
+      <GridCrossStar
+        size="md"
+        delay="0.8s"
+        duration="6.8s"
+        className="left-[5%] top-[24%] hidden lg:block"
+      />
+      <GridCrossStar
+        size="sm"
+        delay="3.2s"
+        duration="7.2s"
+        variant="white"
+        className="right-[6%] bottom-[16%] hidden lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-8 xl:px-0 2xl:max-w-[1360px]">
@@ -224,7 +241,7 @@ export function Blog() {
                 href={post.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative grid flex-1 grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] sm:grid-cols-[44%_minmax(0,1fr)]"
+                className="group relative grid flex-1 grid-cols-1 items-stretch overflow-hidden rounded-[22px] border border-[#9c4fff2e] bg-[#0A0221] shadow-[0_24px_64px_rgba(4,1,10,0.65)] transition-all duration-300 hover:border-[#9c4fff]/60 hover:shadow-[0_28px_72px_rgba(124,34,240,0.22)] sm:grid-cols-[48%_minmax(0,1fr)]"
               >
                 {/* Soft purple glow behind left thumbnail edge */}
                 <div
@@ -236,13 +253,13 @@ export function Blog() {
                   }}
                 />
 
-                {/* Left Thumbnail Image */}
-                <div className="relative z-10 p-3 pb-0 sm:p-3.5 sm:pr-0">
-                  <div className="relative h-full min-h-[185px] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
+                {/* Left Thumbnail Image — proper 16:10 framing so zero cover text is clipped */}
+                <div className="relative z-10 flex items-center p-3 pb-0 sm:p-4 sm:pr-0">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#1a0638]">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
