@@ -36,12 +36,12 @@ export function AboutStats() {
 
     let typeTimer: number | null = null;
     let cursorTimer: number | null = null;
+    let waitLoaderTimer: number | null = null;
     let rafId = 0;
 
-    const runOnce = () => {
-      if (hasTriggeredRef.current) return;
-      hasTriggeredRef.current = true;
+    const fullText = HEADING_PART_1 + HEADING_PART_2 + HEADING_PART_3;
 
+    const startAnimations = () => {
       if (reducedMotion) {
         setTypedCount(TOTAL_CHARS);
         setTypingDone(true);
@@ -50,28 +50,36 @@ export function AboutStats() {
         return;
       }
 
-      // 1. Smooth one-time typing animation (~36ms per character)
+      // 1. Calm, deliberate editorial typing animation (~75ms/char, brief pauses between lines)
       setShowCursor(true);
       let idx = 0;
       const stepType = () => {
         idx += 1;
         setTypedCount(idx);
         if (idx < TOTAL_CHARS) {
-          const ch = (HEADING_PART_1 + HEADING_PART_2 + HEADING_PART_3)[
-            idx - 1
-          ];
-          const delay = ch === "." || ch === "," ? 110 : ch === " " ? 26 : 36;
+          const ch = fullText[idx - 1];
+          let delay = 75;
+          if (idx === HEADING_PART_1.length) {
+            delay = 260; // natural breath between line 1 & line 2
+          } else if (idx === HEADING_PART_1.length + HEADING_PART_2.length) {
+            delay = 180; // subtle emphasis pause before italic "Digital Experiences."
+          } else if (ch === " ") {
+            delay = 55;
+          } else if (ch === "." || ch === ",") {
+            delay = 180;
+          }
           typeTimer = window.setTimeout(stepType, delay);
         } else {
           setTypingDone(true);
-          cursorTimer = window.setTimeout(() => setShowCursor(false), 650);
+          cursorTimer = window.setTimeout(() => setShowCursor(false), 900);
         }
       };
-      typeTimer = window.setTimeout(stepType, 120);
+      // Brief pause so the blinking cursor catches the eye before the first letter types
+      typeTimer = window.setTimeout(stepType, 320);
 
-      // 2. Smooth one-time ease-out cubic count-up for stats (~1.8s)
-      const startTime = performance.now() + 150;
-      const duration = 1800;
+      // 2. Smooth, unhurried ease-out cubic count-up for stats (~2.4s)
+      const startTime = performance.now() + 250;
+      const duration = 2400;
       const tickStats = (now: number) => {
         if (now < startTime) {
           rafId = requestAnimationFrame(tickStats);
@@ -87,6 +95,21 @@ export function AboutStats() {
       rafId = requestAnimationFrame(tickStats);
     };
 
+    const runOnce = () => {
+      if (hasTriggeredRef.current) return;
+      hasTriggeredRef.current = true;
+
+      // Never start typing behind the PageLoader splash screen
+      const checkLoader = () => {
+        if (document.documentElement.classList.contains("is-loading")) {
+          waitLoaderTimer = window.setTimeout(checkLoader, 100);
+        } else {
+          startAnimations();
+        }
+      };
+      checkLoader();
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -94,7 +117,7 @@ export function AboutStats() {
           runOnce();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.45, rootMargin: "0px 0px -40px 0px" }
     );
 
     observer.observe(el);
@@ -103,6 +126,7 @@ export function AboutStats() {
       observer.disconnect();
       if (typeTimer !== null) window.clearTimeout(typeTimer);
       if (cursorTimer !== null) window.clearTimeout(cursorTimer);
+      if (waitLoaderTimer !== null) window.clearTimeout(waitLoaderTimer);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
