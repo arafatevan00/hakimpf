@@ -27,6 +27,12 @@ body {
   scrollbar-color: #6d1ef0 #090014;
 }
 
+/* Lock vertical scrollbar from millisecond 0 before React hydrates */
+html.is-loading,
+html.is-loading body {
+  overflow-y: hidden !important;
+}
+
 /* Custom sleek dark-violet scrollbar matching site palette */
 ::-webkit-scrollbar {
   width: 8px;

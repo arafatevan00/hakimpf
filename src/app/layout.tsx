@@ -66,8 +66,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${dmSerifDisplay.variable} ${dmSerifText.variable} ${ubuntu.variable} ${manrope.variable} scroll-smooth antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${dmSerifDisplay.variable} ${dmSerifText.variable} ${ubuntu.variable} ${manrope.variable} is-loading scroll-smooth antialiased`}
     >
+      <head>
+        <link rel="preload" as="image" href="/images/avatar-4x.png" />
+      </head>
       <body className="min-h-screen bg-[#090014] font-sans text-white selection:bg-purple-600/60 selection:text-white overflow-x-clip">
         {children}
       </body>

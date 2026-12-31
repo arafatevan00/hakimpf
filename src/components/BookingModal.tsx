@@ -1,10 +1,73 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const CAL_EMBED_URL =
-  "https://app.cal.com/creatibuz-studio/30min/embed?embed=true&theme=dark&layout=month_view&brandColor=%238B2CF5";
+const CAL_LINK = "creatibuz-studio/30min";
+const CAL_NAMESPACE = "creatibuz30";
+const CAL_EMBED_SCRIPT = "https://app.cal.com/embed/embed.js";
+
+type CalFn = {
+  (...args: unknown[]): void;
+  q?: unknown[];
+  loaded?: boolean;
+  ns?: Record<string, CalFn>;
+};
+
+declare global {
+  interface Window {
+    Cal?: CalFn;
+  }
+}
+
+function loadCalEmbedScript(): Promise<CalFn> {
+  return new Promise((resolve, reject) => {
+    if (window.Cal && window.Cal.loaded) {
+      resolve(window.Cal);
+      return;
+    }
+
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[src="${CAL_EMBED_SCRIPT}"]`
+    );
+
+    if (!window.Cal) {
+      const cal: CalFn = (...args: unknown[]) => {
+        if (!cal.q) cal.q = [];
+        cal.q.push(args);
+      };
+      cal.ns = {};
+      cal.q = [];
+      window.Cal = cal;
+    }
+
+    if (existing) {
+      existing.addEventListener("load", () => resolve(window.Cal!), {
+        once: true,
+      });
+      existing.addEventListener("error", () => reject(new Error("Cal failed")), {
+        once: true,
+      });
+      // Fallback if already loaded before listener attached
+      if (window.Cal.loaded) resolve(window.Cal);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = CAL_EMBED_SCRIPT;
+    script.async = true;
+    script.onload = () => {
+      if (window.Cal) {
+        window.Cal.loaded = true;
+        resolve(window.Cal);
+      } else {
+        reject(new Error("Cal unavailable"));
+      }
+    };
+    script.onerror = () => reject(new Error("Failed to load Cal embed script"));
+    document.head.appendChild(script);
+  });
+}
 
 interface BookingModalProps {
   open: boolean;
@@ -20,7 +83,9 @@ export function BookingModal({
   description = "Select an available date and time. We'll discuss your goals and share high-impact design insights.",
 }: BookingModalProps) {
   const [mounted, setMounted] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -28,7 +93,8 @@ export function BookingModal({
 
   useEffect(() => {
     if (!open) {
-      setLoaded(false);
+      setReady(false);
+      setFailed(false);
       return;
     }
 
@@ -50,6 +116,72 @@ export function BookingModal({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open || !mounted) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    let cancelled = false;
+    let observer: MutationObserver | null = null;
+    container.innerHTML = "";
+
+    const markReadyWhenIframeAppears = () => {
+      observer = new MutationObserver(() => {
+        if (container.querySelector("iframe")) {
+          window.setTimeout(() => {
+            if (!cancelled) setReady(true);
+          }, 350);
+          observer?.disconnect();
+        }
+      });
+      observer.observe(container, { childList: true, subtree: true });
+    };
+
+    markReadyWhenIframeAppears();
+
+    loadCalEmbedScript()
+      .then((Cal) => {
+        if (cancelled) return;
+        Cal("init", CAL_NAMESPACE, { origin: "https://app.cal.com" });
+        const nsCal = Cal.ns?.[CAL_NAMESPACE];
+        const target = nsCal ?? Cal;
+
+        target("inline", {
+          elementOrSelector: container,
+          calLink: CAL_LINK,
+          config: {
+            layout: "month_view",
+            theme: "dark",
+          },
+        });
+
+        target("ui", {
+          theme: "dark",
+          styles: {
+            branding: { brandColor: "#8B2CF5" },
+          },
+          hideEventTypeDetails: false,
+          layout: "month_view",
+        });
+
+        // Safety fallback so spinner never gets stuck
+        window.setTimeout(() => {
+          if (!cancelled && container.querySelector("iframe")) {
+            setReady(true);
+          }
+        }, 1800);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      container.innerHTML = "";
+    };
+  }, [open, mounted]);
 
   if (!mounted || !open) return null;
 
@@ -107,9 +239,9 @@ export function BookingModal({
           </button>
         </div>
 
-        {/* Seamless Embedded Calendar Body */}
-        <div className="relative min-h-0 flex-1 bg-[#0E0F12]">
-          {!loaded && (
+        {/* Official Cal.com Inline Embed Container */}
+        <div className="relative min-h-0 flex-1 overflow-y-auto bg-[#0E0F12]">
+          {!ready && !failed && (
             <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0E0F12]">
               <div className="h-9 w-9 animate-spin rounded-full border-2 border-purple-400/25 border-t-[#9c4fff]" />
               <p className="text-[13px] font-medium text-white/65">
@@ -118,15 +250,29 @@ export function BookingModal({
             </div>
           )}
 
-          <iframe
-            src={CAL_EMBED_URL}
-            title="Schedule a consultation with Creatibuz Studio"
-            onLoad={() => setLoaded(true)}
-            allow="payment"
-            className={`h-full w-full border-0 bg-[#0E0F12] transition-opacity duration-300 ${
-              loaded ? "opacity-100" : "opacity-0"
-            }`}
-          />
+          {failed ? (
+            <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
+              <p className="max-w-md text-[15px] text-white/80">
+                Couldn&apos;t load the embedded calendar right now. You can book
+                directly on Creatibuz Studio&apos;s scheduling page.
+              </p>
+              <a
+                href={`https://cal.com/${CAL_LINK}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="figma-btn-primary inline-flex h-[48px] items-center justify-center px-6 font-inter text-[15px] font-medium text-white"
+              >
+                Open Booking Calendar
+              </a>
+            </div>
+          ) : (
+            <div
+              ref={containerRef}
+              className={`min-h-full w-full transition-opacity duration-300 ${
+                ready ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          )}
         </div>
       </div>
     </div>,

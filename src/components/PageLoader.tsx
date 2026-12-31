@@ -7,19 +7,15 @@ export function PageLoader() {
 
   useEffect(() => {
     const html = document.documentElement;
-    const body = document.body;
-
-    if (phase !== "done") {
-      html.style.overflowY = "hidden";
-      body.style.overflowY = "hidden";
+    if (phase === "done") {
+      html.classList.remove("is-loading");
     } else {
-      html.style.overflowY = "";
-      body.style.overflowY = "";
+      html.classList.add("is-loading");
     }
-
     return () => {
-      html.style.overflowY = "";
-      body.style.overflowY = "";
+      if (phase === "done") {
+        html.classList.remove("is-loading");
+      }
     };
   }, [phase]);
 
@@ -29,12 +25,14 @@ export function PageLoader() {
     }, 900);
 
     const doneTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove("is-loading");
       setPhase("done");
     }, 1350);
 
     return () => {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(doneTimer);
+      document.documentElement.classList.remove("is-loading");
     };
   }, []);
 
@@ -53,12 +51,14 @@ export function PageLoader() {
         className="pointer-events-none absolute h-[240px] w-[240px] rounded-full bg-[#7c22f0]/30 blur-[80px]"
       />
 
-      {/* Brand Logo */}
-      <div className="relative flex flex-col items-center gap-4">
-        <div className="relative h-[68px] w-[68px] animate-[loaderLogoIn_550ms_cubic-bezier(0.22,1,0.36,1)_forwards] overflow-hidden rounded-[16px] border border-purple-300/30 shadow-[0_0_40px_rgba(139,44,245,0.45)] sm:h-[76px] sm:w-[76px]">
+      {/* Logo + Text animate together in one container so both appear simultaneously */}
+      <div className="relative flex flex-col items-center gap-4 animate-[loaderLogoIn_450ms_cubic-bezier(0.22,1,0.36,1)_both]">
+        <div className="relative h-[68px] w-[68px] overflow-hidden rounded-[16px] border border-purple-300/30 bg-[#2a0a5e] shadow-[0_0_40px_rgba(139,44,245,0.45)] sm:h-[76px] sm:w-[76px]">
           <img
             src="/images/avatar-4x.png"
             alt="Abdul Hakim"
+            fetchPriority="high"
+            decoding="sync"
             className="h-full w-full object-cover"
           />
         </div>

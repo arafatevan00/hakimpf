@@ -121,7 +121,9 @@ export function Footer() {
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-[10px]">
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61594366565881"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-white/20 bg-white/10 transition-colors hover:bg-white/20"
               >
@@ -132,7 +134,9 @@ export function Footer() {
                 />
               </a>
               <a
-                href="#"
+                href="https://www.linkedin.com/in/uidesignerhakim"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-white/20 bg-white/10 transition-colors hover:bg-white/20"
               >
@@ -143,7 +147,9 @@ export function Footer() {
                 />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/abdulhakim.292"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-white/20 bg-white/10 transition-colors hover:bg-white/20"
               >
@@ -176,7 +182,9 @@ export function Footer() {
                 />
               </a>
               <a
-                href="#"
+                href="https://x.com/abdulhakim292"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="X"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[10px] border border-white/20 bg-white/10 transition-colors hover:bg-white/20"
               >
@@ -187,7 +195,9 @@ export function Footer() {
                 />
               </a>
               <a
-                href="#"
+                href="https://dribbble.com/uidesignerhakim"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Dribbble"
                 className="inline-flex h-[36px] w-[36px] items-center justify-center rounded-[12px] transition-transform hover:scale-105"
               >
