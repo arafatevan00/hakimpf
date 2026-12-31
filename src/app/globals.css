@@ -149,7 +149,7 @@ html.is-loading::-webkit-scrollbar-thumb {
 }
 
 .animate-showcase-marquee {
-  animation: showcaseMarquee 32s linear infinite;
+  animation: showcaseMarquee 66s linear infinite;
   will-change: transform;
 }
 

@@ -5,23 +5,47 @@ import React, { useRef, useState } from "react";
 const showcaseItems = [
   {
     src: "/images/showcase/work-1.png",
-    alt: "Restaurant & Food Delivery Mobile App Design",
+    alt: "Fintech Analytics Dashboard Tablet Showcase",
+  },
+  {
+    src: "/images/showcase/work-6.webp",
+    alt: "Just In Case E-commerce Website Mockup",
   },
   {
     src: "/images/showcase/work-2.png",
-    alt: "SaaS Marketing Website Mockup",
+    alt: "Ashray Humanitarian Platform Mobile Showcase",
   },
   {
-    src: "/images/showcase/work-3.png",
-    alt: "Analytics Dashboard Tablet Showcase",
+    src: "/images/showcase/work-7.webp",
+    alt: "Upgrade Personal Finance Website Mockup",
   },
   {
     src: "/images/showcase/work-4.png",
-    alt: "Fintech Mobile App Showcase",
+    alt: "Restaurant & Food Ordering Mobile App Mockup",
+  },
+  {
+    src: "/images/showcase/work-8.webp",
+    alt: "Manage Your Money Fintech Mobile App UI",
   },
   {
     src: "/images/showcase/work-5.png",
-    alt: "E-commerce Mobile App UI",
+    alt: "TaskMan SaaS Marketing Website Mockup",
+  },
+  {
+    src: "/images/showcase/work-9.webp",
+    alt: "Fitness Activity & Workout Mobile App UI",
+  },
+  {
+    src: "/images/showcase/work-10.webp",
+    alt: "Furniture Living Room E-commerce Website Mockup",
+  },
+  {
+    src: "/images/showcase/work-11.webp",
+    alt: "Herza Media Marketing Agency Website Mockup",
+  },
+  {
+    src: "/images/showcase/work-12.webp",
+    alt: "Fashion & Clothing E-commerce Mobile App UI",
   },
 ];
 
